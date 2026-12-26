@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nature vs. Dhivya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0d0618;
+    --deep: #1c0b33;
+    --purple: #3a1458;
+    --pink: #ff7eb6;
+    --blush: #ffc9df;
+    --lavender: #c9b6ff;
+    --white: #f7eefb;
+    --muted: #cdbbe0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 15% 15%, #351044 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 85%, #281044 0%, transparent 40%),
+        radial-gradient(ellipse at center, #170a29 0%, #0d0618 75%);
+    color: var(--white);
+    font-family: 'Figtree', sans-serif;
+}
+
+/* =========================================
+   PAGE 4 MUSIC PLAYER
+========================================= */
+
+.music-control {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.music-button {
+    width: 49px;
+    height: 49px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 215, 130, .65);
+    background: linear-gradient(145deg, #ffe8a3, #d6a94e);
+    color: #351b08;
+    font-family: 'Fraunces', serif;
+    font-size: 27px;
+    font-weight: 700;
+    box-shadow:
+        0 0 12px rgba(255, 205, 105, .35),
+        0 0 30px rgba(255, 205, 105, .15);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 0 18px rgba(255, 215, 130, .65),
+        0 0 38px rgba(255, 205, 105, .3);
+}
+
+.music-button.playing {
+    animation: musicGlow 2s ease-in-out infinite;
+}
+
+@keyframes musicGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 12px rgba(255, 205, 105, .35),
+            0 0 25px rgba(255, 205, 105, .15);
+    }
+    50% {
+        box-shadow:
+            0 0 20px rgba(255, 215, 130, .75),
+            0 0 42px rgba(255, 205, 105, .35);
+    }
+}
+
+.music-hint {
+    color: #f3cf80;
+    font-family: 'Figtree', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 9px rgba(255, 205, 105, .45);
+    white-space: nowrap;
+}
+
+@media(max-width: 650px) {
+    .music-control {
+        top: 13px;
+        right: 13px;
+    }
+
+    .music-button {
+        width: 43px;
+        height: 43px;
+        font-size: 24px;
+    }
+
+    .music-hint {
+        font-size: 9px;
+    }
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #fff;
+    animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+.shooting-star {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, white, transparent);
+    transform: rotate(-35deg);
+    opacity: 0;
+    animation: shooting 8s linear infinite;
+}
+
+@keyframes shooting {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+    5% {
+        opacity: .9;
+    }
+    20% {
+        opacity: 0;
+        transform: translate(-350px, 230px) rotate(-35deg);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.falling-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.falling {
+    position: absolute;
+    top: -40px;
+    animation: fall linear infinite;
+    opacity: .45;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: .55;
+    }
+    90% {
+        opacity: .45;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN */
+
+main {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 18px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    animation: screenIn .8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SHARED DECORATIONS */
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255,126,182,.3);
+    background: rgba(255,126,182,.07);
+    border-radius: 50px;
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+    content: "✦";
+    font-size: 12px;
+}
+
+.main-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(43px, 9vw, 82px);
+    line-height: 1.12;
+    background: linear-gradient(120deg, #fff, #ffc9df, #c9b6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.highlight {
+    color: var(--pink);
+    font-weight: 800;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 28px auto;
+    color: var(--pink);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--pink));
+}
+
+.divider::after {
+    transform: rotate(180deg);
+}
+
+/* BUTTONS */
+
+button,
+.link-button {
+    display: inline-block;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff7eb6, #c9a0ff);
+    color: #240d35;
+    font-family: 'Figtree', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    box-shadow: 0 8px 35px rgba(255,126,182,.23);
+    transition: .3s ease;
+}
+
+button:hover,
+.link-button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(255,126,182,.45);
+}
+
+/* INTRO */
+
+.intro-card {
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 38px 30px;
+    position: relative;
+    border: 1px solid rgba(255,126,182,.22);
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.055),
+        rgba(255,126,182,.035)
+    );
+    box-shadow: 0 0 70px rgba(160,80,255,.07);
+}
+
+.intro-card::before,
+.intro-card::after {
+    content: "✧";
+    position: absolute;
+    color: var(--pink);
+    font-size: 28px;
+}
+
+.intro-card::before {
+    top: 15px;
+    left: 20px;
+}
+
+.intro-card::after {
+    bottom: 15px;
+    right: 20px;
+}
+
+.intro-emojis {
+    font-size: 32px;
+    letter-spacing: 12px;
+    margin-bottom: 20px;
+}
+
+/* ROUND PROGRESS */
+
+.progress-area {
+    max-width: 620px;
+    margin: 0 auto 35px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    height: 8px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.1);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--pink), var(--lavender));
+    border-radius: 30px;
+    transition: width .7s ease;
+    box-shadow: 0 0 15px var(--pink);
+}
+
+/* ROUND HEADER */
+
+.round-number {
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.round-heading {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 6vw, 50px);
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+/* BATTLE CARDS */
+
+.battle-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 17px;
+    max-width: 740px;
+    margin: 35px auto 22px;
+}
+
+.competitor {
+    min-height: 255px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 12px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 27px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.02)
+    );
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    transition: .4s ease;
+}
+
+.competitor::before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: rgba(201,182,255,.08);
+    filter: blur(25px);
+}
+
+.competitor.dhivya {
+    border-color: rgba(255,126,182,.45);
+    background: linear-gradient(
+        145deg,
+        rgba(255,126,182,.13),
+        rgba(201,182,255,.05)
+    );
+    box-shadow: 0 0 35px rgba(255,126,182,.08);
+}
+
+.competitor.dhivya::before {
+    background: rgba(255,126,182,.13);
+}
+
+.competitor-label {
+    position: relative;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.competitor-emoji {
+    position: relative;
+    font-size: clamp(60px, 11vw, 95px);
+    line-height: 1.2;
+    animation: emojiFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(255,255,255,.13));
+}
+
+@keyframes emojiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.competitor-name {
+    position: relative;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.vs {
+    color: var(--pink);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 27px;
+    text-shadow: 0 0 20px rgba(255,126,182,.4);
+    animation: vsPulse 2s infinite;
+}
+
+@keyframes vsPulse {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.points {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 11px 24px;
+    border-radius: 50px;
+    color: var(--blush);
+    border: 1px solid rgba(255,126,182,.3);
+    background: rgba(255,126,182,.08);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* REVEAL */
+
+.description {
+    display: none;
+    max-width: 660px;
+    margin: 28px auto 20px;
+    padding: 28px;
+    position: relative;
+    border: 1px solid rgba(255,126,182,.3);
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,126,182,.09),
+        rgba(201,182,255,.06)
+    );
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+    animation: screenIn .7s ease;
+}
+
+.description.show {
+    display: block;
+}
+
+.description::before {
+    content: "✦ THE VERDICT ✦";
+    display: block;
+    color: var(--pink);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.winner-box {
+    display: none;
+    max-width: 470px;
+    margin: 20px auto;
+    padding: 28px;
+    border: 1px solid rgba(255,126,182,.5);
+    border-radius: 26px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,126,182,.17),
+        rgba(201,182,255,.13)
+    );
+    box-shadow: 0 0 40px rgba(255,126,182,.13);
+    animation: winnerIn .8s ease;
+}
+
+.winner-box.show {
+    display: block;
+}
+
+@keyframes winnerIn {
+    from {
+        opacity: 0;
+        transform: scale(.75);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.winner-crown {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.winner-box h2 {
+    color: var(--pink);
+    font-family: 'Fraunces', serif;
+    font-size: 37px;
+    margin-bottom: 12px;
+}
+
+.winner-box p {
+    color: var(--blush);
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.next-button {
+    display: none;
+    margin-top: 15px;
+}
+
+.next-button.show {
+    display: inline-block;
+}
+
+/* FINAL PAGE */
+
+.final-screen {
+    max-width: 920px;
+}
+
+.final-hero {
+    position: relative;
+    padding: 40px 20px 35px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,126,182,.25);
+    border-radius: 32px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,126,182,.08),
+        rgba(201,182,255,.045)
+    );
+    box-shadow: 0 0 70px rgba(255,126,182,.07);
+    overflow: hidden;
+}
+
+.final-hero::before,
+.final-hero::after {
+    content: "✧";
+    position: absolute;
+    color: var(--pink);
+    font-size: 35px;
+    animation: twinkle 3s infinite;
+}
+
+.final-hero::before {
+    top: 18px;
+    left: 22px;
+}
+
+.final-hero::after {
+    right: 22px;
+    bottom: 18px;
+}
+
+.final-symbol {
+    font-size: clamp(65px, 12vw, 110px);
+    margin: 15px 0;
+    display: inline-block;
+    filter: drop-shadow(0 0 30px rgba(255,126,182,.3));
+    animation: finalFloat 4s ease-in-out infinite;
+}
+
+@keyframes finalFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+.error-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(45px, 9vw, 78px);
+    color: var(--pink);
+    text-shadow: 0 0 30px rgba(255,126,182,.25);
+    margin-bottom: 8px;
+}
+
+.error-subtitle {
+    color: var(--blush);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* FINAL INTRO */
+
+.final-intro {
+    max-width: 750px;
+    margin: 30px auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* BEAUTY WITNESS SECTION */
+
+.section-heading {
+    font-family: 'Fraunces', serif;
+    color: var(--blush);
+    font-size: clamp(27px, 5vw, 39px);
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.witness-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0 40px;
+}
+
+.witness-card {
+    position: relative;
+    min-height: 175px;
+    padding: 23px 15px;
+    border-radius: 23px;
+    border: 1px solid rgba(255,126,182,.22);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.06),
+        rgba(255,126,182,.045)
+    );
+    transition: .3s ease;
+    overflow: hidden;
+}
+
+.witness-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,126,182,.6);
+    box-shadow: 0 10px 35px rgba(255,126,182,.1);
+}
+
+.witness-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.witness-card h3 {
+    color: var(--pink);
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.witness-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* UNIVERSE REPORT */
+
+.universe-report {
+    position: relative;
+    padding: 30px;
+    margin: 35px auto;
+    max-width: 760px;
+    border: 1px solid rgba(201,182,255,.3);
+    border-radius: 26px;
+    background: linear-gradient(
+        135deg,
+        rgba(57,30,91,.45),
+        rgba(255,126,182,.06)
+    );
+    text-align: left;
+}
+
+.report-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.report-top h3 {
+    color: var(--lavender);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.report-status {
+    color: #ff9eac;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255,126,182,.3);
+    border-radius: 30px;
+    background: rgba(255,126,182,.08);
+}
+
+.report-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.report-line:last-child {
+    border-bottom: none;
+}
+
+.report-result {
+    color: #ff9eac;
+    font-weight: 800;
+    text-align: right;
+}
+
+.report-result.infinite {
+    color: var(--pink);
+}
+
+/* OFFICIAL DEFEAT */
+
+.defeat-box {
+    position: relative;
+    margin: 40px auto;
+    padding: 38px 25px;
+    max-width: 780px;
+    border: 1px solid rgba(255,126,182,.45);
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at top, rgba(255,126,182,.14), transparent 65%),
+        rgba(255,255,255,.025);
+    box-shadow: 0 0 55px rgba(255,126,182,.1);
+}
+
+.defeat-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.defeat-box h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 6vw, 48px);
+    color: var(--pink);
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.defeat-box p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+    max-width: 640px;
+    margin: auto;
+}
+
+.official-stamp {
+    display: inline-block;
+    margin-top: 23px;
+    padding: 12px 22px;
+    border: 2px solid var(--pink);
+    color: var(--pink);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    transform: rotate(-3deg);
+}
+
+/* FINAL VERDICT */
+
+.final-verdict {
+    padding: 35px 20px;
+    margin: 35px auto;
+}
+
+.final-verdict .small-label {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.final-verdict h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(29px, 6vw, 48px);
+    line-height: 1.5;
+    color: var(--blush);
+    max-width: 750px;
+    margin: auto;
+}
+
+.final-verdict p {
+    max-width: 680px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* FINAL SCORE */
+
+.final-score {
+    display: inline-block;
+    padding: 17px 30px;
+    margin: 10px auto 35px;
+    border: 1px solid rgba(255,126,182,.35);
+    border-radius: 50px;
+    color: var(--pink);
+    background: rgba(255,126,182,.08);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* FOOTER DECORATION */
+
+.closing-stars {
+    color: var(--pink);
+    font-size: 22px;
+    letter-spacing: 14px;
+    margin: 20px auto;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    main {
+        padding: 25px 13px;
+    }
+
+    .intro-card {
+        padding: 35px 20px;
+    }
+
+    .battle-card {
+        gap: 7px;
+    }
+
+    .competitor {
+        min-height: 195px;
+        padding: 17px 7px;
+        border-radius: 19px;
+    }
+
+    .competitor-name {
+        font-size: 12px;
+    }
+
+    .competitor-label {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .vs {
+        font-size: 18px;
+    }
+
+    .description {
+        padding: 22px 18px;
+        font-size: 14px;
+    }
+
+    .witness-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .witness-card {
+        min-height: 165px;
+        padding: 18px 10px;
+    }
+
+    .witness-card p {
+        font-size: 11px;
+    }
+
+    .universe-report {
+        padding: 21px 16px;
+    }
+
+    .report-line {
+        font-size: 11px;
+    }
+
+    .report-top h3 {
+        font-size: 10px;
+    }
+
+    .defeat-box {
+        padding: 30px 18px;
+    }
+
+    .final-verdict {
+        padding: 25px 10px;
+    }
+}
+
+@media(max-width: 360px) {
+    .competitor-name {
+        font-size: 11px;
+    }
+
+    .competitor-emoji {
+        font-size: 55px;
+    }
+
+    .witness-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 4 MUSIC PLAYER -->
+
+<div class="music-control">
+
+    <button
+        class="music-button"
+        id="musicButton"
+        type="button"
+        aria-label="Play music"
+        aria-pressed="false"
+        title="Play / Pause music">
+        ♬
+    </button>
+
+    <span class="music-hint">press here</span>
+
+</div>
+
+<audio id="page4Music" preload="auto" loop>
+    <source src="assets/music/love-story.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- BACKGROUND STARS -->
+
+<div class="background" id="background">
+
+    <div class="shooting-star" style="top:12%;left:85%;"></div>
+    <div class="shooting-star" style="top:45%;left:70%;animation-delay:3s;"></div>
+    <div class="shooting-star" style="top:75%;left:90%;animation-delay:6s;"></div>
+
+</div>
+
+<div class="falling-layer" id="fallingLayer"></div>
+
+
+<main>
+
+<!-- =========================================
+     INTRO SCREEN
+========================================= -->
+
+<section class="screen active" id="intro">
+
+    <div class="eyebrow">A SPECIAL BEAUTY COMPETITION</div>
+
+    <div class="intro-card">
+
+        <h1 class="main-title">Nature vs. Dhivya</h1>
+
+        <p class="subtitle">
+
+            Nature has always been called the most beautiful artist in the universe.
+            From blooming flowers to shining stars, it has created countless wonders.
+            But today, nature has a little competition it might not be ready for. 👀
+
+            <br><br>
+
+            <span class="highlight">
+                Six rounds. Six natural wonders. One winner.
+            </span>
+
+            <br><br>
+
+            Let's see whether nature can stand a chance against Dhivya!
+
+        </p>
+
+        <div class="divider">✧</div>
+
+        <button onclick="startCompetition()">
+            LET THE BEAUTY BATTLE BEGIN ✨
+        </button>
+
+    </div>
+
+    <div class="closing-stars">✦ ✧ ✦</div>
+
+</section>
+
+
+<!-- =========================================
+     COMPETITION SCREEN
+========================================= -->
+
+<section class="screen" id="roundScreen">
+
+    <div class="progress-area">
+
+        <div class="progress-info">
+            <span id="roundProgress">ROUND 1 OF 6</span>
+            <span id="scoreProgress">0 / 21,000 POINTS</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+    </div>
+
+    <div class="eyebrow">THE BEAUTY BATTLE</div>
+
+    <div class="round-number" id="roundNumber">ROUND 01</div>
+
+    <h1 class="round-heading" id="roundTitle">
+        Red Roses vs. Her Beauty
+    </h1>
+
+    <div class="divider">✦</div>
+
+    <div class="battle-card">
+
+        <div class="competitor">
+
+            <div class="competitor-label">NATURE'S CREATION</div>
+
+            <div class="competitor-emoji" id="natureEmoji">🌹</div>
+
+            <div class="competitor-name" id="natureName">Red Roses</div>
+
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="competitor dhivya">
+
+            <div class="competitor-label">THE CHALLENGER</div>
+
+            <div class="competitor-emoji" id="dhivyaEmoji">👀</div>
+
+            <div class="competitor-name" id="dhivyaName">Beautiful Eyes</div>
+
+        </div>
+
+    </div>
+
+    <div class="points" id="roundPoints">
+        🏆 1,000 POINTS
+    </div>
+
+    <br>
+
+    <button id="revealButton" onclick="revealWinner()">
+        REVEAL THE WINNER ✨
+    </button>
+
+    <div class="description" id="description"></div>
+
+    <div class="winner-box" id="winnerBox">
+
+        <div class="winner-crown">👑</div>
+
+        <h2>DHIVYA WINS!</h2>
+
+        <p id="earnedPoints">+1,000 POINTS</p>
+
+    </div>
+
+    <button class="next-button" id="nextButton" onclick="nextRound()">
+        NEXT ROUND →
+    </button>
+
+</section>
+
+
+<!-- =========================================
+     FINAL SCREEN
+========================================= -->
+
+<section class="screen final-screen" id="finalScreen">
+
+    <!-- FINAL HERO -->
+
+    <div class="final-hero">
+
+        <div class="eyebrow">THE FINAL RESULT IS IN</div>
+
+        <h1 class="error-title">ERROR 404</h1>
+
+        <div class="error-subtitle">
+            BEAUTY NOT FOUND
+        </div>
+
+        <div class="divider">✧</div>
+
+        <p class="final-intro">
+
+            The competition has officially ended.
+            Six natural wonders stepped forward with confidence.
+            Each one believed it could stand beside Dhivya.
+
+            <br><br>
+
+            But after six rounds of investigation, the results are clear.
+
+            <br>
+
+            <strong style="color:var(--pink)">
+                Nature has officially run out of comparisons.
+            </strong>
+
+        </p>
+
+    </div>
+
+
+    <!-- BEAUTY WITNESS REPORT -->
+
+    <div class="eyebrow">THE EVIDENCE SPEAKS</div>
+
+    <h2 class="section-heading">
+        What Makes Dhivya Unmatched?
+    </h2>
+
+    <p class="section-description">
+        Six rounds were enough to discover what makes her so extraordinary.
+    </p>
+
+
+    <div class="witness-grid">
+
+        <div class="witness-card">
+
+            <div class="witness-icon">👀</div>
+
+            <h3>Her Eyes</h3>
+
+            <p>
+                Some eyes don't need words to express a thousand feelings.
+                Even the stars have nothing on their charm.
+            </p>
+
+        </div>
+
+
+        <div class="witness-card">
+
+            <div class="witness-icon">✨</div>
+
+            <h3>Her Glow</h3>
+
+            <p>
+                The moon lights up the night, but her glow has a magic
+                that no celestial light can explain.
+            </p>
+
+        </div>
+
+
+        <div class="witness-card">
+
+            <div class="witness-icon">💖</div>
+
+            <h3>Her Charm</h3>
+
+            <p>
+                There is something wonderfully unique about her.
+                Even butterflies cannot compete with that charm.
+            </p>
+
+        </div>
+
+
+        <div class="witness-card">
+
+            <div class="witness-icon">❤️</div>
+
+            <h3>Her Heart</h3>
+
+            <p>
+                Diamonds may be precious, but a beautiful heart
+                holds a value that cannot be measured.
+            </p>
+
+        </div>
+
+
+        <div class="witness-card">
+
+            <div class="witness-icon">😊</div>
+
+            <h3>Her Smile</h3>
+
+            <p>
+                Shooting stars create unforgettable moments.
+                Her smile deserves a universe of its own.
+            </p>
+
+        </div>
+
+
+        <div class="witness-card">
+
+            <div class="witness-icon">👑</div>
+
+            <h3>Her Presence</h3>
+
+            <p>
+                Some people are simply one of a kind.
+                Dhivya is a wonder beyond every comparison.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNIVERSE INVESTIGATION -->
+
+    <div class="eyebrow">COSMIC INVESTIGATION REPORT</div>
+
+    <h2 class="section-heading">
+        The Universe Has Responded
+    </h2>
+
+    <p class="section-description">
+        An official investigation was conducted to find someone or something
+        that could match Dhivya.
+    </p>
+
+
+    <div class="universe-report">
+
+        <div class="report-top">
+
+            <h3>UNIVERSAL BEAUTY AUTHORITY</h3>
+
+            <span class="report-status">FINAL REPORT</span>
+
+        </div>
+
+
+        <div class="report-line">
+
+            <span>Searching all known galaxies...</span>
+
+            <span class="report-result">NO MATCH</span>
+
+        </div>
+
+
+        <div class="report-line">
+
+            <span>Comparing every natural wonder...</span>
+
+            <span class="report-result">FAILED</span>
+
+        </div>
+
+
+        <div class="report-line">
+
+            <span>Checking celestial beauty...</span>
+
+            <span class="report-result">INSUFFICIENT</span>
+
+        </div>
+
+
+        <div class="report-line">
+
+            <span>Calculating Dhivya's beauty...</span>
+
+            <span class="report-result infinite">INFINITE ∞</span>
+
+        </div>
+
+
+        <div class="report-line">
+
+            <span>Finding a worthy comparison...</span>
+
+            <span class="report-result">IMPOSSIBLE</span>
+
+        </div>
+
+
+        <div class="report-line">
+
+            <span>Final system status...</span>
+
+            <span class="report-result infinite">UNIVERSE DEFEATED</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- OFFICIAL UNIVERSE DEFEAT -->
+
+    <div class="defeat-box">
+
+        <div class="defeat-icon">🌌</div>
+
+        <div class="eyebrow">OFFICIAL ANNOUNCEMENT</div>
+
+        <h2>
+            THE UNIVERSE HAS OFFICIALLY LOST!
+        </h2>
+
+        <p>
+
+            After searching through billions of galaxies,
+            countless stars, beautiful planets and every natural wonder
+            it has ever created, the universe has finally admitted defeat.
+
+            <br><br>
+
+            It brought roses, the moon, butterflies, diamonds and shooting stars.
+            It even brought its entire existence into the competition.
+
+            <br><br>
+
+            And still, it couldn't find anything that could stand beside Dhivya.
+
+            <br><br>
+
+            <strong style="color:var(--blush)">
+                For the first time in cosmic history,
+                the universe has officially surrendered.
+            </strong>
+
+        </p>
+
+        <div class="official-stamp">
+            OFFICIALLY DEFEATED
+        </div>
+
+    </div>
+
+
+    <!-- FINAL VERDICT -->
+
+    <div class="final-verdict">
+
+        <div class="small-label">THE FINAL VERDICT</div>
+
+        <h2>
+            Nature creates beautiful things.
+            The universe creates endless wonders.
+            But Dhivya is a beauty that neither can recreate.
+        </h2>
+
+        <p>
+
+            Her eyes, her glow, her charm, her heart and her smile
+            are all little reminders that beauty isn't always something
+            the universe can explain.
+
+            <br><br>
+
+            Some things don't need comparisons.
+            They simply deserve to be admired.
+
+        </p>
+
+    </div>
+
+
+    <!-- SCORE -->
+
+    <div class="final-score">
+        🏆 DHIVYA'S FINAL SCORE:
+        <span id="finalScore">21,000</span> POINTS
+    </div>
+
+
+    <div class="closing-stars">✦ ✧ ✦ ✧ ✦</div>
+
+    <p style="color:var(--muted);font-size:13px;margin-bottom:25px;">
+        Case closed. The universe has no further objections. ❤️
+    </p>
+
+
+    <a href="page5.html" class="link-button">
+        A LITTLE MORE FOR YOU ❤️ →
+    </a>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =========================================
+   COMPETITION DATA
+========================================= */
+
+const rounds = [
+
+    {
+        title: "Red Roses vs. Her Beauty",
+
+        natureEmoji: "🌹",
+        natureName: "Red Roses",
+
+        dhivyaEmoji: "👀",
+        dhivyaName: "Beautiful Eyes",
+
+        points: 1000,
+
+        description:
+        "Roses have always believed they are nature's finest creation. But beside Dhivya, even their reddest petals feel ordinary. For the first time, the roses have filed a complaint against an unfair comparison."
+    },
+
+    {
+        title: "Full Moon vs. Her Glow",
+
+        natureEmoji: "🌕",
+        natureName: "Full Moon",
+
+        dhivyaEmoji: "✨",
+        dhivyaName: "Her Glow",
+
+        points: 2000,
+
+        description:
+        "The moon has illuminated countless nights, but tonight, even its silver glow feels ordinary. Compared with Dhivya, the moon quietly hides behind the clouds, accepting its defeat."
+    },
+
+    {
+        title: "Butterflies vs. Her Charm",
+
+        natureEmoji: "🦋",
+        natureName: "Butterflies",
+
+        dhivyaEmoji: "💖",
+        dhivyaName: "Her Charm",
+
+        points: 3000,
+
+        description:
+        "Butterflies may have the most beautiful colours, but none can match Dhivya's charm. Even their wings seem to lose their magic when she enters the picture."
+    },
+
+    {
+        title: "Diamonds vs. Her Heart",
+
+        natureEmoji: "💎",
+        natureName: "Diamonds",
+
+        dhivyaEmoji: "❤️",
+        dhivyaName: "Her Heart",
+
+        points: 4000,
+
+        description:
+        "Diamonds are rare, precious and priceless. Yet beside Dhivya, their sparkle feels ordinary. Even the world's finest diamonds have officially surrendered."
+    },
+
+    {
+        title: "Shooting Stars vs. Her Smile",
+
+        natureEmoji: "🌠",
+        natureName: "Shooting Stars",
+
+        dhivyaEmoji: "😊",
+        dhivyaName: "Her Smile",
+
+        points: 5000,
+
+        description:
+        "Shooting stars create magical moments across the sky, but none can compete with Dhivya's smile. Even the stars forget to fall when they witness it."
+    },
+
+    {
+        title: "The Entire Universe vs. Dhivya",
+
+        natureEmoji: "🌌",
+        natureName: "The Entire Universe",
+
+        dhivyaEmoji: "👑",
+        dhivyaName: "Dhivya Herself",
+
+        points: 6000,
+
+        description:
+        "The universe holds billions of galaxies and countless wonders. Yet even its greatest creations cannot explain Dhivya's extraordinary beauty. Some things are simply beyond measurement."
+    }
+
+];
+
+
+/* VARIABLES */
+
+let currentRound = 0;
+let totalScore = 0;
+
+
+/* =========================================
+   BACKGROUND STARS
+========================================= */
+
+const background = document.getElementById("background");
+
+for (let i = 0; i < 75; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize =
+        (Math.random() * 10 + 5) + "px";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    star.style.animationDuration =
+        (Math.random() * 3 + 2) + "s";
+
+    background.appendChild(star);
+
+}
+
+
+/* =========================================
+   FALLING DECORATIONS
+========================================= */
+
+const fallingLayer = document.getElementById("fallingLayer");
+
+const fallingEmojis = ["💗", "✨", "🌸", "♡"];
+
+for (let i = 0; i < 26; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "falling";
+
+    particle.textContent =
+        fallingEmojis[
+            Math.floor(Math.random() * fallingEmojis.length)
+        ];
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.fontSize =
+        (Math.random() * 12 + 10) + "px";
+
+    particle.style.animationDuration =
+        (Math.random() * 8 + 8) + "s";
+
+    particle.style.animationDelay =
+        (Math.random() * -15) + "s";
+
+    fallingLayer.appendChild(particle);
+
+}
+
+
+/* =========================================
+   SCREEN NAVIGATION
+========================================= */
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+
+        screen.classList.remove("active");
+
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================
+   START COMPETITION
+========================================= */
+
+function startCompetition() {
+
+    currentRound = 0;
+    totalScore = 0;
+
+    showScreen("roundScreen");
+
+    loadRound();
+
+}
+
+
+/* =========================================
+   LOAD ROUND
+========================================= */
+
+function loadRound() {
+
+    const round = rounds[currentRound];
+
+    document.getElementById("roundNumber").textContent =
+        "ROUND " + String(currentRound + 1).padStart(2, "0");
+
+    document.getElementById("roundTitle").textContent =
+        round.title;
+
+    document.getElementById("natureEmoji").textContent =
+        round.natureEmoji;
+
+    document.getElementById("natureName").textContent =
+        round.natureName;
+
+    document.getElementById("dhivyaEmoji").textContent =
+        round.dhivyaEmoji;
+
+    document.getElementById("dhivyaName").textContent =
+        round.dhivyaName;
+
+    document.getElementById("roundPoints").textContent =
+        "🏆 " + round.points.toLocaleString("en-IN") + " POINTS";
+
+    document.getElementById("roundProgress").textContent =
+        "ROUND " + (currentRound + 1) + " OF 6";
+
+    document.getElementById("scoreProgress").textContent =
+        totalScore.toLocaleString("en-IN") + " / 21,000 POINTS";
+
+    document.getElementById("progressFill").style.width =
+        (currentRound / 6 * 100) + "%";
+
+
+    /* RESET REVEAL */
+
+    document.getElementById("description").textContent =
+        round.description;
+
+    document.getElementById("description").classList.remove("show");
+
+    document.getElementById("winnerBox").classList.remove("show");
+
+    document.getElementById("nextButton").classList.remove("show");
+
+    document.getElementById("revealButton").style.display =
+        "inline-block";
+
+}
+
+
+/* =========================================
+   REVEAL WINNER
+========================================= */
+
+function revealWinner() {
+
+    const round = rounds[currentRound];
+
+    totalScore += round.points;
+
+    document.getElementById("description").classList.add("show");
+
+    document.getElementById("winnerBox").classList.add("show");
+
+    document.getElementById("earnedPoints").textContent =
+        "+" + round.points.toLocaleString("en-IN") + " POINTS";
+
+    document.getElementById("revealButton").style.display =
+        "none";
+
+    document.getElementById("nextButton").classList.add("show");
+
+    document.getElementById("scoreProgress").textContent =
+        totalScore.toLocaleString("en-IN") + " / 21,000 POINTS";
+
+    document.getElementById("progressFill").style.width =
+        ((currentRound + 1) / 6 * 100) + "%";
+
+}
+
+
+/* =========================================
+   NEXT ROUND
+========================================= */
+
+function nextRound() {
+
+    currentRound++;
+
+    if (currentRound < rounds.length) {
+
+        loadRound();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        showFinalScreen();
+
+    }
+
+}
+
+
+/* =========================================
+   FINAL SCREEN
+========================================= */
+
+function showFinalScreen() {
+
+    document.getElementById("finalScore").textContent =
+        totalScore.toLocaleString("en-IN");
+
+    showScreen("finalScreen");
+
+}
+
+
+/* =========================================
+   PAGE 4 MUSIC - LOVE STORY
+========================================= */
+
+const page4Music = document.getElementById("page4Music");
+const page4MusicButton = document.getElementById("musicButton");
+
+const page4TargetVolume = 0.35;
+
+let page4FadeTimer = null;
+let page4FadeToken = 0;
+
+page4Music.volume = 0;
+
+
+/* UPDATE MUSIC BUTTON */
+
+function updatePage4MusicButton(playing) {
+
+    if (playing) {
+
+        page4MusicButton.textContent = "♪";
+
+        page4MusicButton.classList.add("playing");
+
+        page4MusicButton.setAttribute("aria-label", "Pause music");
+
+        page4MusicButton.setAttribute("aria-pressed", "true");
+
+    } else {
+
+        page4MusicButton.textContent = "♬";
+
+        page4MusicButton.classList.remove("playing");
+
+        page4MusicButton.setAttribute("aria-label", "Play music");
+
+        page4MusicButton.setAttribute("aria-pressed", "false");
+
+    }
+
+}
+
+
+/* SMOOTH VOLUME FADE */
+
+function fadePage4Music(from, to, duration, callback) {
+
+    clearInterval(page4FadeTimer);
+
+    const token = ++page4FadeToken;
+
+    const steps = 30;
+    const stepDuration = duration / steps;
+
+    let step = 0;
+
+    page4Music.volume = from;
+
+    page4FadeTimer = setInterval(() => {
+
+        if (token !== page4FadeToken) {
+            return;
+        }
+
+        step++;
+
+        const progress = step / steps;
+
+        page4Music.volume = from + (to - from) * progress;
+
+        if (step >= steps) {
+
+            clearInterval(page4FadeTimer);
+
+            page4Music.volume = to;
+
+            if (callback) {
+                callback();
+            }
+
+        }
+
+    }, stepDuration);
+
+}
+
+
+/* PLAY MUSIC */
+
+async function startPage4Music() {
+
+    clearInterval(page4FadeTimer);
+
+    ++page4FadeToken;
+
+    try {
+
+        if (page4Music.ended) {
+            page4Music.currentTime = 0;
+        }
+
+        page4Music.volume = 0;
+
+        await page4Music.play();
+
+        if (!page4Music.paused) {
+
+            updatePage4MusicButton(true);
+
+            fadePage4Music(
+                0,
+                page4TargetVolume,
+                1500
+            );
+
+        }
+
+    } catch (error) {
+
+        updatePage4MusicButton(false);
+
+        console.error("Music playback error:", error);
+
+    }
+
+}
+
+
+/* PAUSE MUSIC */
+
+function pausePage4Music() {
+
+    if (page4Music.paused) {
+        return;
+    }
+
+    const currentVolume = page4Music.volume;
+
+    fadePage4Music(
+        currentVolume,
+        0,
+        600,
+        () => {
+            page4Music.pause();
+        }
+    );
+
+}
+
+
+/* MUSIC BUTTON CLICK */
+
+page4MusicButton.addEventListener("click", async () => {
+
+    if (!page4Music.paused) {
+
+        pausePage4Music();
+
+    } else {
+
+        await startPage4Music();
+
+    }
+
+});
+
+
+/* PLAYBACK EVENTS */
+
+page4Music.addEventListener("playing", () => {
+
+    updatePage4MusicButton(true);
+
+});
+
+page4Music.addEventListener("pause", () => {
+
+    updatePage4MusicButton(false);
+
+});
+
+page4Music.addEventListener("error", () => {
+
+    updatePage4MusicButton(false);
+
+    console.error(
+        "Music file not found. Check assets/music/love-story.mp3"
+    );
+
+});
+
+
+/* AUTOPLAY ATTEMPT */
+
+window.addEventListener("load", () => {
+
+    startPage4Music();
+
+});
+
+
+/* RETRY AUTOPLAY AFTER FIRST PAGE INTERACTION */
+
+function retryPage4Music(event) {
+
+    if (event.target.closest("#musicButton")) {
+        return;
+    }
+
+    if (page4Music.paused) {
+        startPage4Music();
+    }
+
+    document.removeEventListener("pointerdown", retryPage4Music);
+
+}
+
+document.addEventListener("pointerdown", retryPage4Music);
+
+</script>
+
+</body>
+</html>

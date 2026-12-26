@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Final Chapter ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --midnight: #0d0618;
+    --deep-plum: #1c0b33;
+    --orchid: #3a1458;
+    --rose: #ff7eb6;
+    --blush: #ffc9df;
+    --lavender: #c9b6ff;
+    --white: #f7eefb;
+    --muted: #cdbbe0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 10%, #35134e 0%, transparent 45%),
+        radial-gradient(ellipse at 10% 85%, #211039 0%, transparent 45%),
+        linear-gradient(160deg, #0d0618, #160a28 55%, #0d0618);
+    color: var(--white);
+    font-family: 'Figtree', sans-serif;
+}
+
+/* STAR BACKGROUND */
+
+#starCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: var(--rose);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatHeart linear forwards;
+    text-shadow: 0 0 15px rgba(255,126,182,.7);
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.7);
+        opacity: 0;
+    }
+    15% {
+        opacity: .6;
+    }
+    80% {
+        opacity: .4;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* PAGE 6 MUSIC PLAYER */
+
+.music-button {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 20;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,201,223,.65);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,201,223,.25),
+        rgba(58,20,88,.9)
+    );
+
+    color: var(--blush);
+    font-family: 'Figtree', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 15px rgba(255,126,182,.2),
+        0 0 30px rgba(201,182,255,.12);
+
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 22px rgba(255,126,182,.5),
+        0 0 40px rgba(201,182,255,.25);
+}
+
+.music-button.playing {
+    animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(255,126,182,.25),
+            0 0 25px rgba(201,182,255,.1);
+    }
+
+    50% {
+        box-shadow:
+            0 0 28px rgba(255,126,182,.6),
+            0 0 45px rgba(201,182,255,.3);
+    }
+}
+
+/* MAIN LAYOUT */
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 90%);
+    margin: auto;
+    padding: 105px 0 70px;
+}
+
+/* MOON */
+
+.moon-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.moon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff0d8;
+    box-shadow:
+        0 0 25px rgba(255,240,216,.45),
+        0 0 65px rgba(255,201,223,.25),
+        0 0 110px rgba(201,182,255,.15);
+    position: relative;
+    animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #180a29;
+    left: 23px;
+    top: -11px;
+}
+
+@keyframes moonGlow {
+    from {
+        box-shadow: 0 0 25px rgba(255,240,216,.35),
+                    0 0 55px rgba(255,201,223,.15);
+    }
+    to {
+        box-shadow: 0 0 35px rgba(255,240,216,.65),
+                    0 0 85px rgba(255,201,223,.3);
+    }
+}
+
+/* HEADINGS */
+
+.eyebrow {
+    text-align: center;
+    letter-spacing: 5px;
+    font-size: 11px;
+    color: var(--lavender);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+h1 {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 7vw, 66px);
+    font-weight: 400;
+    line-height: 1.15;
+    background: linear-gradient(110deg, #fff0f7, #ff9fc8, #c9b6ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(255,126,182,.12);
+    margin-bottom: 45px;
+}
+
+/* OPENING QUOTE */
+
+.opening-quote {
+    max-width: 750px;
+    margin: 0 auto 70px;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.quote-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 55px;
+    color: var(--rose);
+    opacity: .8;
+    line-height: .8;
+}
+
+.opening-quote p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(24px, 4vw, 37px);
+    line-height: 1.55;
+    color: var(--blush);
+    text-shadow: 0 0 25px rgba(255,126,182,.25);
+}
+
+/* MAIN CONTENT */
+
+.story {
+    max-width: 760px;
+    margin: auto;
+}
+
+.story p {
+    font-size: clamp(15px, 2vw, 17px);
+    line-height: 2;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 28px;
+    font-weight: 300;
+}
+
+/* HIGHLIGHT */
+
+.highlight {
+    color: var(--blush);
+    font-weight: 500;
+}
+
+/* FINAL QUOTE */
+
+.final-quote-section {
+    margin: 80px auto 65px;
+    padding: 35px 25px;
+    text-align: center;
+    border-top: 1px solid rgba(255,201,223,.18);
+    border-bottom: 1px solid rgba(255,201,223,.18);
+}
+
+.final-quote-section p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 3.5vw, 32px);
+    line-height: 1.7;
+    color: var(--blush);
+    text-shadow: 0 0 20px rgba(255,126,182,.2);
+}
+
+/* BIRTHDAY WISH */
+
+.birthday-section {
+    text-align: center;
+    margin: 75px 0 55px;
+}
+
+.small-heart {
+    color: var(--rose);
+    font-size: 25px;
+    display: block;
+    margin-bottom: 22px;
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.birthday-section p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(25px, 4.5vw, 40px);
+    line-height: 1.5;
+    color: var(--blush);
+    text-shadow: 0 0 30px rgba(255,126,182,.3);
+}
+
+/* MILLION PEOPLE QUOTE */
+
+.million-section {
+    max-width: 690px;
+    margin: 65px auto;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.million-section p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 3vw, 25px);
+    line-height: 1.9;
+    color: var(--lavender);
+    font-style: italic;
+}
+
+/* FINAL GOODBYE */
+
+.goodbye-section {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 10px;
+}
+
+.goodbye-line {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(25px, 5vw, 48px);
+    line-height: 1.5;
+    color: var(--blush);
+    text-shadow:
+        0 0 20px rgba(255,126,182,.35),
+        0 0 50px rgba(201,182,255,.15);
+}
+
+.goodbye-heart {
+    margin-top: 25px;
+    color: var(--rose);
+    font-size: 26px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    main {
+        width: 88%;
+        padding-top: 115px;
+    }
+
+    .moon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .moon::after {
+        width: 65px;
+        height: 65px;
+        left: 18px;
+        top: -8px;
+    }
+
+    .story p {
+        line-height: 1.85;
+        text-align: left;
+    }
+
+    .opening-quote {
+        margin-bottom: 55px;
+    }
+
+    .final-quote-section {
+        padding: 30px 10px;
+        margin: 60px auto;
+    }
+
+    .music-button {
+        top: 15px;
+        right: 15px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<!-- MUSIC BUTTON -->
+
+<button
+    class="music-button"
+    id="musicButton"
+    type="button"
+    aria-label="Play music"
+    aria-pressed="false"
+    title="Play / Pause music">
+    ♬
+</button>
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="assets/music/maula-mere.mp3" type="audio/mpeg">
+</audio>
+
+<main>
+
+    <!-- MOON -->
+
+    <div class="moon-area reveal">
+        <div class="moon"></div>
+    </div>
+
+    <!-- HEADING -->
+
+    <section class="reveal">
+        <div class="eyebrow">The Final Chapter</div>
+        <h1>Some Feelings<br>Remain Unspoken</h1>
+    </section>
+
+    <!-- OPENING QUOTE -->
+
+    <section class="opening-quote reveal">
+
+        <div class="quote-mark">“</div>
+
+        <p>
+            I had a sword to protect you,
+            but I didn't have a crown to have you.
+        </p>
+
+        <div class="quote-mark">”</div>
+
+    </section>
+
+    <!-- MAIN STORY -->
+
+    <section class="story">
+
+        <p class="reveal">
+            I know I lost you through my own mistakes.
+            There were moments when I should have understood
+            you better, words I wish I could take back, and
+            choices I would change if I had another chance.
+            Some regrets stay with us, especially when they
+            involve someone who once meant so much.
+        </p>
+
+        <p class="reveal">
+            I once wished to stand beside you, protect your
+            happiness, and celebrate every little victory
+            with you. I had a sword to protect you, but I
+            didn't have a crown to have you. Perhaps that's
+            the saddest part of a story I once imagined differently.
+        </p>
+
+        <p class="reveal">
+            But even now, I find happiness in watching your
+            journey from a distance. On some of my hardest
+            days, I visit your LinkedIn profile, see your
+            achievements, and somehow find myself smiling.
+            I cannot explain why seeing your success makes
+            me so happy, but it genuinely does.
+            You may never know how proud I feel whenever
+            I see you achieve something new.
+        </p>
+
+        <p class="reveal">
+            I may no longer be beside you, but I sincerely
+            hope you reach every dream you've ever had.
+            I cannot change the past, but I'll always wish
+            you a future filled with happiness, opportunities,
+            and countless reasons to smile.
+        </p>
+
+    </section>
+
+    <!-- FINAL EMOTIONAL QUOTE -->
+
+    <section class="final-quote-section reveal">
+
+        <p>
+            "I may never again be a part of your world the way
+            I once wished to be, but even from a distance,
+            seeing you happy and successful will always give
+            me a happiness I cannot put into words."
+        </p>
+
+    </section>
+
+    <!-- BIRTHDAY WISH -->
+
+    <section class="birthday-section reveal">
+
+        <span class="small-heart">♥</span>
+
+        <p>
+            I wish you one more time,<br>
+            Happy Birthday, Dhivya. ❤️
+        </p>
+
+    </section>
+
+    <!-- MILLION PEOPLE QUOTE -->
+
+    <section class="million-section reveal">
+
+        <p>
+            "If a million people love you, I am one of them.
+            If only one person loves you, I am one of them.
+            And if no one loves you, then I am no longer 
+            in this world."
+        </p>
+
+    </section>
+
+    <!-- FINAL GOODBYE -->
+
+    <section class="goodbye-section reveal">
+
+        <p class="goodbye-line">
+            GOODBYE,<br>
+            MY DEAR DHIVYA DHARSHINI.
+        </p>
+
+        <span class="goodbye-heart">❤️</span>
+
+    </section>
+
+</main>
+
+<script>
+
+/* =========================
+   STAR ANIMATION
+========================= */
+
+const canvas = document.getElementById("starCanvas");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    const count = Math.min(
+        280,
+        Math.floor((window.innerWidth * window.innerHeight) / 3500)
+    );
+
+    for (let i = 0; i < count; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5 + .3,
+            alpha: Math.random(),
+            speed: Math.random() * .015 + .003,
+            direction: Math.random() > .5 ? 1 : -1
+        });
+    }
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+
+        star.alpha += star.speed * star.direction;
+
+        if (star.alpha >= 1 || star.alpha <= .15) {
+            star.direction *= -1;
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(255, 235, 250, ${star.alpha})`;
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ffc9df";
+
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+drawStars();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = ["♡", "♥", "❤"];
+
+    heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (Math.random() * 15 + 12) + "px";
+
+    const duration = Math.random() * 7 + 10;
+
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+for (let i = 0; i < 20; i++) {
+    setTimeout(createHeart, i * 350);
+}
+
+setInterval(createHeart, 650);
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const observer = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+/* =========================
+   PAGE 6 MUSIC CONTROL
+   MAULA MERE
+========================= */
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+const targetVolume = 0.35;
+
+let fadeTimer = null;
+let fadeToken = 0;
+
+/* START WITH ZERO VOLUME */
+
+music.volume = 0;
+
+
+/* UPDATE MUSIC BUTTON */
+
+function updateMusicButton(playing) {
+
+    if (playing) {
+
+        musicButton.textContent = "♪";
+
+        musicButton.classList.add("playing");
+
+        musicButton.setAttribute(
+            "aria-label",
+            "Pause music"
+        );
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            "true"
+        );
+
+    } else {
+
+        musicButton.textContent = "♬";
+
+        musicButton.classList.remove("playing");
+
+        musicButton.setAttribute(
+            "aria-label",
+            "Play music"
+        );
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+    }
+}
+
+
+/* SMOOTH VOLUME FADE */
+
+function fadeMusic(from, to, duration, callback) {
+
+    clearInterval(fadeTimer);
+
+    const token = ++fadeToken;
+
+    const steps = 30;
+    const stepDuration = duration / steps;
+
+    let step = 0;
+
+    music.volume = from;
+
+    fadeTimer = setInterval(() => {
+
+        if (token !== fadeToken) return;
+
+        step++;
+
+        const progress = step / steps;
+
+        music.volume = Math.max(
+            0,
+            Math.min(1, from + (to - from) * progress)
+        );
+
+        if (step >= steps) {
+
+            clearInterval(fadeTimer);
+
+            music.volume = to;
+
+            if (callback) {
+                callback();
+            }
+        }
+
+    }, stepDuration);
+}
+
+
+/* PLAY MUSIC */
+
+async function playPageMusic() {
+
+    clearInterval(fadeTimer);
+    ++fadeToken;
+
+    try {
+
+        if (music.ended) {
+            music.currentTime = 0;
+        }
+
+        music.volume = 0;
+
+        await music.play();
+
+        if (!music.paused) {
+
+            updateMusicButton(true);
+
+            fadeMusic(
+                0,
+                targetVolume,
+                1200
+            );
+        }
+
+    } catch (error) {
+
+        updateMusicButton(false);
+
+        console.warn(
+            "Music could not start. Check assets/music/maula-mere.mp3",
+            error
+        );
+    }
+}
+
+
+/* PAUSE MUSIC */
+
+function pausePageMusic() {
+
+    if (music.paused) return;
+
+    const currentVolume = music.volume;
+
+    fadeMusic(
+        currentVolume,
+        0,
+        500,
+        () => {
+            music.pause();
+        }
+    );
+}
+
+
+/* MUSIC BUTTON CLICK */
+
+musicButton.addEventListener("click", () => {
+
+    if (music.paused) {
+
+        playPageMusic();
+
+    } else {
+
+        pausePageMusic();
+
+    }
+
+});
+
+
+/* PLAYBACK STATUS EVENTS */
+
+music.addEventListener("playing", () => {
+    updateMusicButton(true);
+});
+
+music.addEventListener("pause", () => {
+    updateMusicButton(false);
+});
+
+music.addEventListener("error", () => {
+
+    updateMusicButton(false);
+
+    console.error(
+        "Unable to load assets/music/maula-mere.mp3"
+    );
+});
+
+
+/* AUTOMATIC PLAY ATTEMPT */
+
+window.addEventListener("load", () => {
+    playPageMusic();
+});
+
+
+/* AUTOPLAY FALLBACK */
+
+function firstPageInteraction(event) {
+
+    if (event.target.closest("#musicButton")) {
+        return;
+    }
+
+    document.removeEventListener(
+        "pointerdown",
+        firstPageInteraction
+    );
+
+    if (music.paused) {
+        playPageMusic();
+    }
+}
+
+document.addEventListener(
+    "pointerdown",
+    firstPageInteraction
+);
+
+</script>
+
+</body>
+</html>

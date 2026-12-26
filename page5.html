@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Few Words | Page 5</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d9b66f;
+    --gold-light: #f9e7ad;
+    --gold-dark: #8d682b;
+    --purple: #160923;
+    --cream: #fff4d8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #090411;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* COSMIC BACKGROUND */
+
+.night-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 20%, #32134e 0%, transparent 42%),
+        radial-gradient(ellipse at 85% 75%, #281044 0%, transparent 40%),
+        linear-gradient(145deg, #090411, #160923 55%, #090411);
+}
+
+.nebula {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .22;
+    animation: nebulaMove 18s ease-in-out infinite alternate;
+}
+
+.nebula.one {
+    background: #a044d5;
+    top: -350px;
+    left: -180px;
+}
+
+.nebula.two {
+    background: #5724a0;
+    bottom: -400px;
+    right: -150px;
+    animation-delay: -6s;
+}
+
+.nebula.three {
+    background: #d45b9a;
+    top: 40%;
+    left: 40%;
+    width: 350px;
+    height: 350px;
+    opacity: .12;
+    animation-delay: -10s;
+}
+
+@keyframes nebulaMove {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(100px, 70px) scale(1.3); }
+}
+
+/* STARS */
+
+#stars, #floating-stars, #floating-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#stars { z-index: 1; }
+#floating-stars { z-index: 2; }
+#floating-hearts { z-index: 2; }
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 6px white, 0 0 14px #d9c2ff;
+    animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.65); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.shooting-star {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    transform: rotate(-35deg);
+    opacity: 0;
+    animation: shooting 4s linear infinite;
+}
+
+@keyframes shooting {
+    0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+    5% { opacity: 1; }
+    25% { opacity: 0; transform: translate(-350px,220px) rotate(-35deg); }
+    100% { opacity: 0; }
+}
+
+.floating-star {
+    position: absolute;
+    color: #ffe9a8;
+    animation: floatStar var(--duration) linear infinite;
+    text-shadow: 0 0 12px #f8d98a;
+}
+
+@keyframes floatStar {
+    from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    15% { opacity: .9; }
+    85% { opacity: .8; }
+    to { transform: translateY(-15vh) rotate(280deg); opacity: 0; }
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: absolute;
+    bottom: -60px;
+    color: #ff8fbd;
+    opacity: 0;
+    text-shadow: 0 0 12px #ff5eae;
+    animation: heartFloat var(--duration) linear infinite;
+}
+
+@keyframes heartFloat {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    12% { opacity: var(--opacity); }
+    80% { opacity: var(--opacity); }
+    100% { transform: translateY(-115vh) translateX(var(--drift)) rotate(35deg); opacity: 0; }
+}
+
+/* PAGE 5 MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.music-button {
+    width: 49px;
+    height: 49px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(249,231,173,.9);
+    background: linear-gradient(145deg, #f9e7ad, #c49a51, #8d682b);
+    color: #28162d;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px rgba(249,231,173,.3),
+        0 0 30px rgba(217,182,111,.18);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    box-shadow:
+        0 0 20px rgba(249,231,173,.65),
+        0 0 35px rgba(217,182,111,.35);
+}
+
+.music-button.playing {
+    animation: royalMusicGlow 2s ease-in-out infinite;
+}
+
+@keyframes royalMusicGlow {
+    0%, 100% {
+        box-shadow: 0 0 14px rgba(249,231,173,.35);
+    }
+    50% {
+        box-shadow:
+            0 0 25px rgba(249,231,173,.75),
+            0 0 40px rgba(217,182,111,.4);
+    }
+}
+
+/* MAIN */
+
+main {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px 18px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* OPTIONAL NOTE */
+
+.optional-note {
+    width: min(650px, 100%);
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 24px;
+    border: 1px solid rgba(222,190,121,.4);
+    border-radius: 15px;
+    background: rgba(255,255,255,.045);
+    box-shadow: 0 0 30px rgba(192,139,255,.08);
+    backdrop-filter: blur(10px);
+}
+
+.optional-note .small-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.optional-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.55;
+    color: #f5e9ff;
+    font-style: italic;
+}
+
+.optional-note span {
+    display: block;
+    font-size: 10px;
+    color: #bca9cb;
+    margin-top: 9px;
+    letter-spacing: 1px;
+}
+
+/* HEADING */
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading-line {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 7px;
+    margin-bottom: 17px;
+}
+
+.page-heading h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(43px, 8vw, 76px);
+    font-weight: 400;
+    color: var(--gold-light);
+    text-shadow: 0 0 25px rgba(255,213,137,.35);
+}
+
+.page-heading p {
+    margin-top: 13px;
+    color: #d6c4e7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    width: min(430px, 94vw);
+    text-align: center;
+    margin: 20px auto 40px;
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.envelope-area.hide {
+    opacity: 0;
+    transform: scale(.8) translateY(-30px);
+    pointer-events: none;
+    position: absolute;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin: 0 auto 28px;
+    cursor: pointer;
+    perspective: 1000px;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,.5));
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #542b79, #21102e);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+}
+
+.envelope-paper {
+    position: absolute;
+    left: 8%;
+    top: 8%;
+    width: 84%;
+    height: 80%;
+    background: linear-gradient(135deg, #fff1cf, #e6c98e);
+    border-radius: 4px;
+    color: #563d20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    box-shadow: 0 0 20px rgba(0,0,0,.2);
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, #6e3c91, #321749);
+    clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+    border-bottom: 2px solid var(--gold);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, #9a69b1, #4c2469);
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform .9s ease;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.3));
+}
+
+.seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffe6a3;
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    background: radial-gradient(circle at 35% 30%, #c66b83, #751c43 65%, #401126);
+    border: 3px double var(--gold-light);
+    box-shadow: 0 0 18px rgba(255,203,120,.4);
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.open-hint {
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    font-size: 11px;
+    animation: hintGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes hintGlow {
+    from { opacity: .5; }
+    to { opacity: 1; text-shadow: 0 0 12px var(--gold); }
+}
+
+/* ROYAL LETTER */
+
+.letter-section {
+    width: min(850px, 100%);
+    display: none;
+    opacity: 0;
+    transform: translateY(30px);
+    margin: 15px auto 45px;
+}
+
+.letter-section.visible {
+    display: block;
+    animation: revealLetter 1.2s forwards;
+}
+
+@keyframes revealLetter {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.royal-frame {
+    position: relative;
+    padding: 13px;
+    background:
+        linear-gradient(135deg, #f8e7b2, #9c722e 20%, #f9e7ae 38%, #a77c36 58%, #f6df9d 80%, #815a26);
+    box-shadow:
+        0 0 0 2px #5e3c18,
+        0 0 0 5px #d5b46b,
+        0 0 35px rgba(238,194,104,.35),
+        0 25px 65px rgba(0,0,0,.5);
+}
+
+.royal-frame::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255,255,220,.8);
+    pointer-events: none;
+}
+
+.royal-frame::after {
+    content: "✦";
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold-light);
+    font-size: 32px;
+    text-shadow: 0 0 15px #f7d78d;
+}
+
+.parchment {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(30px, 6vw, 65px);
+    color: #49341e;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(179,132,61,.12), transparent 40%),
+        radial-gradient(ellipse at 90% 90%, rgba(179,132,61,.13), transparent 40%),
+        repeating-linear-gradient(0deg, rgba(128,91,40,.025) 0px, rgba(128,91,40,.025) 1px, transparent 1px, transparent 4px),
+        linear-gradient(120deg, #fff6df, #f5e5bd 45%, #fff3d5);
+    border: 2px solid #89662d;
+}
+
+.parchment::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(141,103,44,.65);
+    pointer-events: none;
+}
+
+.parchment::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(174,132,65,.28);
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    z-index: 2;
+    color: #a57a35;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1;
+}
+
+.corner.tl { top: 17px; left: 20px; }
+.corner.tr { top: 17px; right: 20px; transform: scaleX(-1); }
+.corner.bl { bottom: 17px; left: 20px; transform: scaleY(-1); }
+.corner.br { bottom: 17px; right: 20px; transform: scale(-1); }
+
+.letter-content {
+    position: relative;
+    z-index: 3;
+}
+
+.royal-label {
+    text-align: center;
+    color: #98702e;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.letter-title {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    color: #74501f;
+    font-size: clamp(42px, 7vw, 65px);
+    line-height: 1.15;
+}
+
+.ornament {
+    text-align: center;
+    color: #a77d39;
+    font-size: 23px;
+    margin: 15px 0 28px;
+    letter-spacing: 8px;
+}
+
+.letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.3vw, 22px);
+    line-height: 1.9;
+    color: #49351f;
+    text-align: left;
+}
+
+.letter-body p {
+    margin-bottom: 22px;
+    text-indent: 24px;
+}
+
+.letter-body p:first-child {
+    text-indent: 0;
+}
+
+.letter-body p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-divider {
+    text-align: center;
+    margin: 25px 0;
+    color: #a77d39;
+    letter-spacing: 8px;
+}
+
+.letter-ending {
+    text-align: center;
+    margin-top: 38px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(141,103,44,.5);
+}
+
+.letter-ending h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(32px, 5vw, 46px);
+    color: #755020;
+    font-weight: 400;
+}
+
+.letter-ending p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin-top: 10px;
+    color: #60482b;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 37px;
+    color: #815b2b;
+    margin-top: 23px;
+}
+
+/* NEXT PAGE */
+
+.next-area {
+    width: min(850px, 100%);
+    display: flex;
+    justify-content: center;
+    margin: 25px auto 0;
+}
+
+.next-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-width: 210px;
+    padding: 16px 30px;
+    text-decoration: none;
+    color: #28162d;
+    background: linear-gradient(110deg, #f9e8b6, #c49a51, #f9e8b6);
+    border: 1px solid #f9e7ad;
+    border-radius: 40px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    box-shadow: 0 0 22px rgba(225,185,103,.22);
+    transition: .3s ease;
+}
+
+.next-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(255,216,143,.5);
+}
+
+@media(max-width:600px) {
+    main { padding: 35px 13px 50px; }
+    .optional-note { padding: 17px; }
+    .optional-note p { font-size: 18px; }
+    .envelope { height: 220px; }
+    .parchment { padding: 34px 25px; }
+    .royal-frame { padding: 9px; }
+    .letter-body { line-height: 1.75; }
+
+    .music-player {
+        top: 14px;
+        right: 14px;
+    }
+
+    .music-button {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+
+    .corner { font-size: 34px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="night-sky">
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+    <div class="nebula three"></div>
+</div>
+
+<div id="stars"></div>
+<div id="floating-stars"></div>
+<div id="floating-hearts"></div>
+
+<!-- PAGE 5 MUSIC PLAYER -->
+
+<div class="music-player">
+    <button
+        class="music-button"
+        id="page5MusicButton"
+        type="button"
+        aria-label="Play music"
+        aria-pressed="false"
+        title="Play / Pause music">
+        ♬
+    </button>
+</div>
+
+<audio id="page5Music" preload="auto" loop>
+    <source src="assets/music/channa-mereya.mp3" type="audio/mpeg">
+</audio>
+
+<main>
+
+    <div class="optional-note">
+        <div class="small-label">A little note before you continue</div>
+        <p>If you are interested, please read it. Otherwise, feel free to skip it.</p>
+        <span>No pressure. It's completely your choice.</span>
+    </div>
+
+    <header class="page-heading">
+        <div class="heading-line">✦ &nbsp; A PERSONAL NOTE &nbsp; ✦</div>
+        <h1>A Few Words... Just for You ❤️</h1>
+        <p>A few words that I wanted to share...</p>
+    </header>
+
+    <section class="envelope-area" id="envelopeArea">
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            <div class="envelope-back"></div>
+            <div class="envelope-paper">A little letter...</div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="seal">M</div>
+        </div>
+        <div class="open-hint">✦ &nbsp; CLICK TO OPEN &nbsp; ✦</div>
+    </section>
+
+    <section class="letter-section" id="letterSection">
+
+        <div class="royal-frame">
+            <div class="parchment">
+
+                <div class="corner tl">❧</div>
+                <div class="corner tr">❧</div>
+                <div class="corner bl">❧</div>
+                <div class="corner br">❧</div>
+
+                <div class="letter-content">
+
+                    <div class="royal-label">A Letter Written With Sincerity</div>
+
+                    <h2 class="letter-title">A Few Words From My Heart</h2>
+
+                    <div class="ornament">❦ ✧ ❦</div>
+
+                    <div class="letter-body">
+
+                        <p>Ungalai disturb pannadhukku mannichidunga. Idhu ungalukkaga naan kudukka ninaicha oru chinna gift.</p>
+
+                        <p>Oru vishayam, enakku irundha andha health problem-ah naan ippo sari pannitten. Andha night en kooda pesunadhukku romba nandri. Neenga andha nerathula enakku periya support-ah irundheenga. Adhukku romba romba thanks.</p>
+
+                        <p>Naan indha website-ah endha oru intention-odaiyum ungalukku kudukkala.</p>
+
+                        <p>Naan ungala Instagram-la block pannala. En account-ah mattum deactivate pannirukken. Illena, naan eppavum ungalukku message anuppikitte irundhu disturb pannitu iruppen. Adhanala dhaan appadi pannen.</p>
+
+                        <p>Indha website-ah paathadhukku appuram, please en mela kovapadadheenga. Idhu ennoda oru chinna muyarchi dhaan.</p>
+
+                        <p>Naan eppavum ungalai happy-ah paathukkanum-nu dhaan try pannen. Aana, naan dhaan ungalai romba kashtapaduthittu irundhirukken. Thevai illaama adikkadi ungalukku message panni romba thollai pannirukken. Adhukku ennai mannichidunga, please.</p>
+
+                        <p>Naan edhaiyum venumnu pannala. Eppadiyaavadhu neenga ennai love panna vaikanum-nu dhaan naan thirumba thirumba ungalukku message pannen. Aana, andha nerathula naan ungaloda manasa pathi yosikkave illa. Ippo ennaiye nenachaa enakku romba kevalama irukku. Naan ungalai romba kashtapaduthitten. Please, ennai mannichidunga.</p>
+
+                        <p>Idhudhaan ennoda kadaisi message. Idhukku appuram naan ungalukku endha message-um anuppa maatten. Idhu kooda ungalukku disturb panra maadhiri irundhaa, please ennai mannichidunga. Idha paathuttu neenga en mela kovapaduveenga-nu enakku theriyum. Adhukkum sorry. Avlodhaan. En letter-ah muzhuvadhum padichadhukku romba nandri.</p>
+
+                    </div>
+
+                    <div class="letter-divider">✦ ❧ ✦</div>
+
+                    <div class="letter-ending">
+                        <h3>May your life always be beautiful.</h3>
+                        <p>May only wonderful things find their way into your life.</p>
+                        <div class="signature">— Mathesh ❤️</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="next-area">
+        <a href="page6.html" class="next-button">
+            NEXT PAGE <span>→</span>
+        </a>
+    </div>
+
+</main>
+
+<script>
+
+/* CREATE 250 TWINKLING STARS */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 250; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+
+    const size = Math.random() * 2.8 + 0.7;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.setProperty("--duration", (1 + Math.random() * 4) + "s");
+    star.style.animationDelay = Math.random() * 5 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+/* SHOOTING STARS */
+
+for (let i = 0; i < 7; i++) {
+    const shooting = document.createElement("span");
+    shooting.className = "shooting-star";
+    shooting.style.left = (20 + Math.random() * 90) + "%";
+    shooting.style.top = (Math.random() * 65) + "%";
+    shooting.style.animationDelay = (Math.random() * 12) + "s";
+    shooting.style.animationDuration = (3 + Math.random() * 4) + "s";
+    starsContainer.appendChild(shooting);
+}
+
+/* FLOATING GOLD STARS */
+
+const floatingStars = document.getElementById("floating-stars");
+
+for (let i = 0; i < 35; i++) {
+    const star = document.createElement("span");
+    star.className = "floating-star";
+    star.textContent = Math.random() > .5 ? "✦" : "✧";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.fontSize = (8 + Math.random() * 15) + "px";
+    star.style.setProperty("--duration", (9 + Math.random() * 15) + "s");
+    star.style.animationDelay = Math.random() * 15 + "s";
+
+    floatingStars.appendChild(star);
+}
+
+/* 55 FLOATING HEARTS */
+
+const heartsContainer = document.getElementById("floating-hearts");
+
+for (let i = 0; i < 55; i++) {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = Math.random() > .5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    heart.style.setProperty("--duration", (10 + Math.random() * 18) + "s");
+    heart.style.setProperty("--opacity", (.2 + Math.random() * .5));
+    heart.style.setProperty("--drift", (-70 + Math.random() * 140) + "px");
+    heart.style.animationDelay = Math.random() * 20 + "s";
+
+    heartsContainer.appendChild(heart);
+}
+
+/* OPEN THE LETTER */
+
+let letterOpened = false;
+
+function openLetter() {
+    if (letterOpened) return;
+    letterOpened = true;
+
+    const envelope = document.getElementById("envelope");
+    const envelopeArea = document.getElementById("envelopeArea");
+    const letterSection = document.getElementById("letterSection");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        envelopeArea.classList.add("hide");
+
+        setTimeout(() => {
+            letterSection.classList.add("visible");
+
+            setTimeout(() => {
+                letterSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }, 200);
+
+        }, 350);
+
+    }, 850);
+}
+
+</script>
+
+<script>
+
+/* PAGE 5 BACKGROUND MUSIC - CHANNA MEREYA */
+
+const page5Music = document.getElementById("page5Music");
+const page5MusicButton = document.getElementById("page5MusicButton");
+
+const page5TargetVolume = 0.35;
+
+let page5FadeTimer = null;
+let page5FadeToken = 0;
+
+page5Music.volume = 0;
+
+/* UPDATE MUSIC BUTTON */
+
+function updatePage5MusicButton(isPlaying) {
+
+    if (isPlaying) {
+        page5MusicButton.textContent = "♪";
+        page5MusicButton.classList.add("playing");
+
+        page5MusicButton.setAttribute("aria-label", "Pause music");
+        page5MusicButton.setAttribute("aria-pressed", "true");
+
+    } else {
+        page5MusicButton.textContent = "♬";
+        page5MusicButton.classList.remove("playing");
+
+        page5MusicButton.setAttribute("aria-label", "Play music");
+        page5MusicButton.setAttribute("aria-pressed", "false");
+    }
+}
+
+/* SMOOTH VOLUME FADE */
+
+function fadePage5Music(from, to, duration, callback) {
+
+    clearInterval(page5FadeTimer);
+
+    const token = ++page5FadeToken;
+
+    const steps = 30;
+    const stepDuration = duration / steps;
+
+    let step = 0;
+
+    page5Music.volume = from;
+
+    page5FadeTimer = setInterval(() => {
+
+        if (token !== page5FadeToken) return;
+
+        step++;
+
+        const progress = step / steps;
+
+        page5Music.volume = Math.max(
+            0,
+            Math.min(1, from + (to - from) * progress)
+        );
+
+        if (step >= steps) {
+
+            clearInterval(page5FadeTimer);
+
+            page5Music.volume = to;
+
+            if (callback) callback();
+        }
+
+    }, stepDuration);
+}
+
+/* PLAY MUSIC */
+
+async function playPage5Music() {
+
+    clearInterval(page5FadeTimer);
+    ++page5FadeToken;
+
+    try {
+
+        if (page5Music.ended) {
+            page5Music.currentTime = 0;
+        }
+
+        page5Music.volume = 0;
+
+        await page5Music.play();
+
+        if (!page5Music.paused) {
+
+            updatePage5MusicButton(true);
+
+            fadePage5Music(
+                0,
+                page5TargetVolume,
+                1200
+            );
+        }
+
+    } catch (error) {
+
+        updatePage5MusicButton(false);
+
+        console.warn(
+            "Music could not start. Check assets/music/channa-mereya.mp3",
+            error
+        );
+    }
+}
+
+/* PAUSE MUSIC */
+
+function pausePage5Music() {
+
+    if (page5Music.paused) return;
+
+    const currentVolume = page5Music.volume;
+
+    fadePage5Music(
+        currentVolume,
+        0,
+        500,
+        () => {
+            page5Music.pause();
+        }
+    );
+}
+
+/* MUSIC BUTTON CLICK */
+
+page5MusicButton.addEventListener("click", () => {
+
+    if (page5Music.paused) {
+        playPage5Music();
+    } else {
+        pausePage5Music();
+    }
+
+});
+
+/* PLAYBACK STATUS EVENTS */
+
+page5Music.addEventListener("playing", () => {
+    updatePage5MusicButton(true);
+});
+
+page5Music.addEventListener("pause", () => {
+    updatePage5MusicButton(false);
+});
+
+page5Music.addEventListener("error", () => {
+
+    updatePage5MusicButton(false);
+
+    console.error(
+        "Unable to load assets/music/channa-mereya.mp3"
+    );
+});
+
+/* AUTOMATIC PLAY ATTEMPT */
+
+window.addEventListener("load", () => {
+    playPage5Music();
+});
+
+/* AUTOPLAY FALLBACK:
+   If the browser blocks autoplay, retry after the
+   first interaction anywhere except the music button. */
+
+function page5FirstInteraction(event) {
+
+    if (event.target.closest("#page5MusicButton")) {
+        return;
+    }
+
+    document.removeEventListener(
+        "pointerdown",
+        page5FirstInteraction
+    );
+
+    if (page5Music.paused) {
+        playPage5Music();
+    }
+}
+
+document.addEventListener(
+    "pointerdown",
+    page5FirstInteraction
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Dhivya Times | Special Birthday Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700;italic;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --midnight: #0d0618;
+    --plum: #241039;
+    --gold: #c49a43;
+    --dark-gold: #876321;
+    --paper: #f7f0df;
+    --paper-dark: #e9dcc0;
+    --ink: #30251c;
+    --muted-ink: #756657;
+    --pink: #ff91bf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, #35134f, transparent 45%),
+        radial-gradient(ellipse at 85% 70%, #291044, transparent 45%),
+        var(--midnight);
+}
+
+/* GALAXY BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow-one {
+    background: #a13b96;
+    top: 5%;
+    left: -180px;
+}
+
+.glow-two {
+    background: #6544b4;
+    bottom: 5%;
+    right: -180px;
+}
+
+/* STARS */
+
+#stars,
+#hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#stars {
+    z-index: 1;
+}
+
+#hearts {
+    z-index: 3;
+}
+
+.star {
+    position: absolute;
+    color: #fff4c9;
+    animation: twinkle var(--duration) infinite ease-in-out;
+    animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+        text-shadow: 0 0 15px white;
+    }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    color: var(--pink);
+    opacity: 0;
+
+    animation: floatHeart var(--duration) linear infinite;
+    animation-delay: var(--delay);
+
+    filter: drop-shadow(0 0 9px #ff7eb6);
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    85% {
+        opacity: .6;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* NEWSPAPER OUTER CONTAINER */
+
+.magazine {
+    position: relative;
+    z-index: 2;
+
+    width: min(1100px, 94%);
+    margin: 45px auto;
+    padding: 13px;
+
+    background:
+        linear-gradient(135deg, #e6c77d, #795c2c, #e6c77d);
+
+    box-shadow:
+        0 0 50px rgba(220, 170, 80, .2),
+        0 25px 80px rgba(0, 0, 0, .5);
+
+    animation: newspaperOpen 1.2s ease both;
+}
+
+@keyframes newspaperOpen {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* PAPER */
+
+.paper {
+    position: relative;
+    overflow: hidden;
+
+    padding: 48px 55px;
+
+    color: var(--ink);
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(180,140,70,.07), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(180,140,70,.06), transparent 35%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(80,60,30,.018) 0px,
+            rgba(80,60,30,.018) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        var(--paper);
+
+    border: 1px solid rgba(90,65,30,.25);
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(135,99,33,.22);
+    pointer-events: none;
+}
+
+/* CONTENT */
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+/* TOP INFORMATION */
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--ink);
+
+    color: var(--muted-ink);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* MASTHEAD */
+
+.masthead {
+    text-align: center;
+    padding: 25px 0 22px;
+
+    border-bottom: 4px double var(--ink);
+}
+
+.edition {
+    color: var(--dark-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 82px);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -2px;
+
+    color: #2b2017;
+    margin: 10px 0;
+}
+
+.masthead p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--muted-ink);
+}
+
+.masthead-decoration {
+    margin-top: 10px;
+    color: var(--dark-gold);
+    letter-spacing: 8px;
+    font-size: 12px;
+}
+
+/* NEWSPAPER DETAILS */
+
+.newspaper-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid rgba(48,37,28,.5);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted-ink);
+}
+
+/* BREAKING NEWS */
+
+.breaking-section {
+    text-align: center;
+    padding: 45px 0 30px;
+}
+
+.breaking-label {
+    display: inline-block;
+
+    padding: 7px 17px;
+
+    color: white;
+    background: #772d35;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.breaking-section h2 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(34px, 6vw, 65px);
+    line-height: 1.18;
+
+    margin: 22px auto 15px;
+
+    max-width: 850px;
+    color: #302219;
+}
+
+.breaking-section h2 span {
+    color: #9b7130;
+    font-style: italic;
+}
+
+.breaking-description {
+    max-width: 650px;
+    margin: auto;
+
+    color: var(--muted-ink);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+/* DIVIDER */
+
+.section-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 25px 0;
+
+    color: var(--dark-gold);
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.section-divider::before,
+.section-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(135,99,33,.5);
+}
+
+/* MAIN FEATURE */
+
+.feature {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 35px;
+    align-items: center;
+
+    padding: 30px 0;
+}
+
+.feature-label {
+    color: var(--dark-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.feature-text h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.25;
+
+    margin: 15px 0;
+
+    color: #302219;
+}
+
+.feature-text p {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 19px;
+    line-height: 1.8;
+
+    color: var(--muted-ink);
+}
+
+.feature-image {
+    padding: 9px;
+
+    background: #e7d7b7;
+    border: 1px solid rgba(135,99,33,.6);
+
+    box-shadow: 0 10px 25px rgba(50,30,10,.15);
+}
+
+.feature-image img {
+    display: block;
+
+    width: 100%;
+    height: 390px;
+
+    object-fit: cover;
+    object-position: center 30%;
+
+    border: 1px solid rgba(135,99,33,.3);
+}
+
+.image-caption {
+    text-align: center;
+
+    padding: 12px 5px 4px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    color: var(--dark-gold);
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* PERSON OF THE DAY */
+
+.person-section {
+    margin: 35px 0;
+    padding: 30px 25px;
+
+    text-align: center;
+
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+
+    background: rgba(190,155,90,.08);
+}
+
+.person-label {
+    color: var(--dark-gold);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.person-section h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(27px, 4vw, 40px);
+
+    margin: 15px 0;
+
+    color: #302219;
+}
+
+.person-section p {
+    max-width: 680px;
+    margin: auto;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 20px;
+    line-height: 1.8;
+
+    color: var(--muted-ink);
+}
+
+/* TWO COLUMN ARTICLES */
+
+.article-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+
+    margin: 35px 0;
+}
+
+.article {
+    padding: 22px 5px;
+
+    border-top: 1px solid rgba(48,37,28,.5);
+}
+
+.article-label {
+    color: var(--dark-gold);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.article h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 26px;
+    line-height: 1.3;
+
+    margin: 13px 0;
+
+    color: #302219;
+}
+
+.article p {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: var(--muted-ink);
+}
+
+/* EDITORIAL QUOTE */
+
+.editorial-quote {
+    margin: 40px 0;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--dark-gold);
+    border-bottom: 1px solid var(--dark-gold);
+}
+
+.quote-symbol {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 65px;
+    line-height: .8;
+
+    color: var(--dark-gold);
+}
+
+.editorial-quote p {
+    max-width: 750px;
+    margin: 15px auto;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(23px, 4vw, 34px);
+    line-height: 1.5;
+
+    font-style: italic;
+    color: #493421;
+}
+
+/* BIRTHDAY WISHES */
+
+.birthday-wishes {
+    margin: 35px 0;
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: rgba(190,155,90,.1);
+    border: 1px solid rgba(135,99,33,.35);
+}
+
+.birthday-wishes h3 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 30px;
+    color: #493421;
+
+    margin-bottom: 18px;
+}
+
+.birthday-wishes p {
+    max-width: 650px;
+    margin: auto;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 20px;
+    line-height: 1.9;
+
+    color: var(--muted-ink);
+}
+
+/* FOOTER */
+
+.newspaper-footer {
+    padding-top: 25px;
+
+    text-align: center;
+
+    border-top: 4px double var(--ink);
+}
+
+.footer-heading {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(25px, 4vw, 38px);
+    color: #302219;
+
+    margin-bottom: 12px;
+}
+
+.newspaper-footer p {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    color: var(--muted-ink);
+}
+
+.footer-decoration {
+    margin: 20px 0;
+
+    color: var(--dark-gold);
+    letter-spacing: 8px;
+}
+
+/* NAVIGATION */
+
+.continue-btn {
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 15px 35px;
+
+    text-decoration: none;
+
+    color: white;
+    background: #392345;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    border: 1px solid #b08a4b;
+    border-radius: 3px;
+
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    transform: translateY(-4px);
+
+    background: #60406e;
+
+    box-shadow: 0 8px 25px rgba(80,40,90,.25);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    .magazine {
+        width: 95%;
+        margin: 20px auto;
+        padding: 7px;
+    }
+
+    .paper {
+        padding: 30px 20px;
+    }
+
+    .top-info {
+        font-size: 7px;
+        letter-spacing: .5px;
+    }
+
+    .masthead h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .masthead p {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .edition {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .newspaper-info {
+        font-size: 7px;
+        letter-spacing: .2px;
+    }
+
+    .breaking-section {
+        padding: 35px 0 20px;
+    }
+
+    .breaking-section h2 {
+        font-size: 39px;
+    }
+
+    .breaking-description {
+        font-size: 18px;
+    }
+
+    .feature {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .feature-text {
+        text-align: center;
+    }
+
+    .feature-image {
+        max-width: 350px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .feature-image img {
+        height: 390px;
+    }
+
+    .article-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .person-section {
+        padding: 25px 15px;
+    }
+
+    .birthday-wishes {
+        padding: 28px 15px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ============================= */
+/* MUSIC PLAYER - NEWSPAPER THEME */
+/* ============================= */
+
+.music-player {
+    position: fixed;
+    top: 24px;
+    right: 25px;
+    z-index: 1000;
+}
+
+.music-button {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(230, 199, 125, .85);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.2), transparent 55%),
+        linear-gradient(145deg, #4a2c50, #241039);
+
+    color: #f4d99a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.35),
+        0 0 18px rgba(196,154,67,.22),
+        inset 0 0 10px rgba(255,255,255,.08);
+
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.music-button:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow:
+        0 7px 22px rgba(0,0,0,.4),
+        0 0 25px rgba(196,154,67,.4),
+        inset 0 0 12px rgba(255,255,255,.12);
+}
+
+.music-button.playing {
+    animation: newspaperMusicPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes newspaperMusicPulse {
+    0%, 100% {
+        box-shadow: 0 4px 18px rgba(0,0,0,.35), 0 0 14px rgba(196,154,67,.2);
+    }
+
+    50% {
+        box-shadow: 0 4px 18px rgba(0,0,0,.35), 0 0 28px rgba(230,199,125,.55);
+    }
+}
+
+.music-label {
+    position: absolute;
+    top: 67px;
+    right: 0;
+    white-space: nowrap;
+    padding: 8px 13px;
+
+    color: #f4dfb5;
+    background: rgba(36,16,57,.94);
+    border: 1px solid rgba(230,199,125,.55);
+    border-radius: 3px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    opacity: 0;
+    transform: translateY(-5px);
+    pointer-events: none;
+    transition: .3s ease;
+}
+
+.music-player:hover .music-label,
+.music-player:focus-within .music-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+    .music-player {
+        top: 13px;
+        right: 13px;
+    }
+
+    .music-button {
+        width: 48px;
+        height: 48px;
+        font-size: 29px;
+    }
+
+    .music-label {
+        top: 56px;
+        font-size: 9px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- MUSIC PLAYER -->
+
+<div class="music-player">
+    <button
+        class="music-button"
+        id="musicButton"
+        type="button"
+        aria-label="Play music"
+        aria-pressed="false"
+        title="Play music"
+    >♬</button>
+
+    <div class="music-label" id="musicLabel">Play music ♬</div>
+</div>
+
+<audio id="backgroundMusic" preload="auto" loop>
+    <source src="assets/music/main-tera.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- BACKGROUND -->
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div id="stars"></div>
+<div id="hearts"></div>
+
+
+<!-- NEWSPAPER -->
+
+<main class="magazine">
+
+<div class="paper">
+
+<div class="content">
+
+
+<!-- TOP INFORMATION -->
+
+<div class="top-info">
+
+    <span>THE SPECIAL BIRTHDAY ISSUE</span>
+
+    <span>EST. 2026</span>
+
+    <span>ONE DAY · ONE CELEBRATION</span>
+
+</div>
+
+
+<!-- MASTHEAD -->
+
+<header class="masthead">
+
+    <div class="edition">
+        ✦ EXCLUSIVE BIRTHDAY EDITION ✦
+    </div>
+
+    <h1>THE DHIVYA TIMES</h1>
+
+    <p>A SPECIAL EDITION · MADE FOR YOU</p>
+
+    <div class="masthead-decoration">
+        ✦ ✧ ✦ ✧ ✦
+    </div>
+
+</header>
+
+
+<!-- NEWSPAPER DETAILS -->
+
+<div class="newspaper-info">
+
+    <span>VOL. 01 · NO. 029</span>
+
+    <span>DECEMBER 29, 2026</span>
+
+    <span>PRICELESS EDITION</span>
+
+</div>
+
+
+<!-- BREAKING NEWS -->
+
+<section class="breaking-section">
+
+    <div class="breaking-label">
+        BREAKING NEWS
+    </div>
+
+    <h2>
+        DECEMBER 29:<br>
+        A DAY WORTH <span>CELEBRATING!</span>
+    </h2>
+
+    <p class="breaking-description">
+
+        Today, the calendar marks another beautiful
+        birthday celebration. A new chapter begins,
+        filled with fresh hopes, wonderful possibilities
+        and countless reasons to smile.
+
+    </p>
+
+</section>
+
+
+<div class="section-divider">
+    ✦ SPECIAL FEATURE ✦
+</div>
+
+
+<!-- RAPUNZEL FEATURE -->
+
+<section class="feature">
+
+    <div class="feature-text">
+
+        <div class="feature-label">
+            THE FEATURE STORY
+        </div>
+
+        <div class="feature-story">
+
+
+    <h2>The Girl Behind the Fairytale</h2>
+
+    <p>
+        Every fairytale has a princess, but some people make us think of one
+        beyond the pages of a story. To me, Dhivya Dharshini is that person —
+        my Rapunzel. Not because of a crown, a tower or a magical kingdom,
+        but because the name Rapunzel reminds me of a beautiful fairytale,
+        and somehow, that fairytale brings you to my mind. If I could give
+        this little story a title, it would simply be
+        <em>My Rapunzel, Dhivya</em>.
+    </p>
+</div>
+
+    </div>
+
+
+    <div class="feature-image">
+
+        <img
+            src="images/rapunzel.webp"
+            alt="Rapunzel from Tangled"
+        >
+
+        <div class="image-caption">
+            A little piece of fairytale magic ✨
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PERSON OF THE DAY -->
+
+<section class="person-section">
+
+    <div class="person-label">
+        ✦ PERSON OF THE DAY ✦
+    </div>
+
+    <h3>
+        Introducing Dhivya Dharshini
+    </h3>
+
+    <p>
+
+        Today's special edition is dedicated
+        to a birthday worth celebrating.
+
+        May this new year of life bring
+        wonderful opportunities, meaningful
+        experiences and beautiful memories.
+
+    </p>
+
+</section>
+
+
+<div class="section-divider">
+    ✦ FROM THE EDITOR ✦
+</div>
+
+
+<!-- EDITORIAL GRID -->
+
+<section class="article-grid">
+
+    <article class="article">
+
+        <div class="article-label">
+            EDITOR'S NOTE
+        </div>
+
+        <h3>
+            A Few Words From the Heart
+        </h3>
+
+        <p>
+
+            Every birthday is a chance to
+            appreciate life's little moments
+            and welcome another chapter.
+
+            Today, this edition carries one
+            simple wish: may your days ahead
+            be filled with happiness,
+            peace and wonderful experiences.
+
+        </p>
+
+    </article>
+
+
+    <article class="article">
+
+        <div class="article-label">
+            SPECIAL REPORT
+        </div>
+
+        <h3>
+            A New Chapter Begins
+        </h3>
+
+        <p>
+
+            A fresh year brings new dreams,
+            new discoveries and new opportunities.
+
+            May every challenge teach something
+            valuable, every achievement bring
+            happiness and every day offer
+            something worth remembering.
+
+        </p>
+
+    </article>
+
+</section>
+
+
+<!-- SPECIAL QUOTE -->
+
+<section class="editorial-quote">
+
+    <div class="quote-symbol">“</div>
+
+    <p>
+
+        Every beautiful story deserves
+        another wonderful chapter.
+
+    </p>
+
+</section>
+
+
+<!-- BIRTHDAY WISHES -->
+
+<section class="birthday-wishes">
+
+    <h3>
+        A Birthday Wish Just for You
+    </h3>
+
+    <p>
+
+        May your smile never lose its sparkle.
+
+        May your dreams find their way into reality.
+
+        May happiness find you in the smallest moments,
+        and may every new chapter bring something
+        beautiful into your life.
+
+        Wishing you a wonderful birthday
+        and an amazing year ahead!
+
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="newspaper-footer">
+
+    <h3 class="footer-heading">
+        And That's Today's Special Edition!
+    </h3>
+
+    <p>
+
+        This newspaper may end here,
+        but another beautiful page
+        is waiting to be discovered.
+
+    </p>
+
+    <div class="footer-decoration">
+        ✦ ✧ ✦
+    </div>
+
+    <a href="page3.html" class="continue-btn">
+        TURN THE PAGE →
+    </a>
+
+</footer>
+
+
+</div>
+</div>
+</main>
+
+
+<!-- BACKGROUND ANIMATIONS -->
+
+<script>
+
+/* STARS */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 130; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize =
+        (Math.random() * 9 + 4) + "px";
+
+    star.style.setProperty(
+        "--duration",
+        (Math.random() * 3 + 2) + "s"
+    );
+
+    star.style.setProperty(
+        "--delay",
+        (Math.random() * 4) + "s"
+    );
+
+    stars.appendChild(star);
+
+}
+
+
+/* FLOATING HEARTS */
+
+const hearts = document.getElementById("hearts");
+
+const heartSymbols = [
+    "♥", "♡", "💗", "💕", "♥"
+];
+
+for (let i = 0; i < 35; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        heartSymbols[
+            Math.floor(Math.random() * heartSymbols.length)
+        ];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (Math.random() * 15 + 9) + "px";
+
+    heart.style.setProperty(
+        "--duration",
+        (Math.random() * 9 + 9) + "s"
+    );
+
+    heart.style.setProperty(
+        "--delay",
+        (Math.random() * 15) + "s"
+    );
+
+    hearts.appendChild(heart);
+
+}
+
+
+/* ============================= */
+/* PAGE 2 MUSIC - MAIN TERA */
+/* ============================= */
+
+const pageMusic = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicLabel = document.getElementById("musicLabel");
+
+const musicTargetVolume = 0.35;
+
+let musicIsPlaying = false;
+let musicFadeTimer = null;
+let musicFadeToken = 0;
+
+pageMusic.volume = 0;
+
+
+/* UPDATE BUTTON ONLY WHEN AUDIO STATE CHANGES */
+
+function updateMusicButton(playing) {
+
+    musicIsPlaying = playing;
+
+    if (playing) {
+
+        musicButton.textContent = "♪";
+        musicButton.classList.add("playing");
+
+        musicButton.setAttribute("aria-label", "Pause music");
+        musicButton.setAttribute("aria-pressed", "true");
+
+        musicLabel.textContent = "Now Playing · Main Tera ♪";
+
+    } else {
+
+        musicButton.textContent = "♬";
+        musicButton.classList.remove("playing");
+
+        musicButton.setAttribute("aria-label", "Play music");
+        musicButton.setAttribute("aria-pressed", "false");
+
+        musicLabel.textContent = "Play Music · Main Tera ♬";
+
+    }
+}
+
+
+/* SMOOTH VOLUME */
+
+function fadeMusicVolume(from, to, duration, callback) {
+
+    clearInterval(musicFadeTimer);
+
+    const token = ++musicFadeToken;
+
+    const steps = 30;
+    const stepDuration = duration / steps;
+
+    let step = 0;
+
+    pageMusic.volume = from;
+
+    musicFadeTimer = setInterval(() => {
+
+        if (token !== musicFadeToken) return;
+
+        step++;
+
+        const progress = step / steps;
+
+        pageMusic.volume = from + (to - from) * progress;
+
+        if (step >= steps) {
+
+            clearInterval(musicFadeTimer);
+
+            pageMusic.volume = to;
+
+            if (callback) callback();
+
+        }
+
+    }, stepDuration);
+}
+
+
+/* PLAY MUSIC */
+
+async function startPageMusic() {
+
+    clearInterval(musicFadeTimer);
+    ++musicFadeToken;
+
+    try {
+
+        if (pageMusic.ended) {
+            pageMusic.currentTime = 0;
+        }
+
+        pageMusic.volume = 0;
+
+        await pageMusic.play();
+
+        // Confirm actual playback before changing the symbol.
+        if (!pageMusic.paused) {
+
+            updateMusicButton(true);
+
+            fadeMusicVolume(
+                0,
+                musicTargetVolume,
+                1200
+            );
+
+        }
+
+    } catch (error) {
+
+        updateMusicButton(false);
+
+        musicLabel.textContent = "Unable to play · Check music file";
+
+        console.error("Music playback error:", error);
+
+    }
+
+}
+
+
+/* PAUSE MUSIC */
+
+function pausePageMusic() {
+
+    if (pageMusic.paused) return;
+
+    const currentVolume = pageMusic.volume;
+
+    fadeMusicVolume(currentVolume, 0, 500, () => {
+
+        pageMusic.pause();
+
+    });
+
+}
+
+
+/* BUTTON CLICK */
+
+musicButton.addEventListener("click", async () => {
+
+    if (!pageMusic.paused) {
+
+        pausePageMusic();
+
+    } else {
+
+        await startPageMusic();
+
+    }
+
+});
+
+
+/* AUDIO EVENTS */
+
+pageMusic.addEventListener("playing", () => {
+
+    updateMusicButton(true);
+
+});
+
+pageMusic.addEventListener("pause", () => {
+
+    updateMusicButton(false);
+
+});
+
+pageMusic.addEventListener("error", () => {
+
+    updateMusicButton(false);
+
+    musicLabel.textContent = "Music file not found";
+
+    console.error("Check this path: assets/music/main-tera.mp3");
+
+});
+
+
+/* AUTOPLAY ATTEMPT */
+
+window.addEventListener("load", () => {
+
+    startPageMusic();
+
+});
+
+
+/* AUTOPLAY FALLBACK */
+
+document.addEventListener("pointerdown", function retryMusic(event) {
+
+    if (event.target.closest("#musicButton")) return;
+
+    if (pageMusic.paused) {
+        startPageMusic();
+    }
+
+}, { once: true });
+
+
+</script>
+
+</body>
+</html>

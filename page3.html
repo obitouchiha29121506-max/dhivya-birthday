@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Day A Little Princess Was Born</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --midnight: #0d0618;
+    --plum: #1c0b33;
+    --orchid: #3a1458;
+    --pink: #ff7eb6;
+    --blush: #ffc9df;
+    --lavender: #c9b6ff;
+    --text: #f7eefb;
+    --muted: #cdbbe0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 15% 15%, #32104b 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 45%, #27103e 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 90%, #35113d 0%, transparent 45%),
+        var(--midnight);
+
+    color: var(--text);
+    font-family: 'Figtree', sans-serif;
+}
+
+/* BACKGROUND CANVAS */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* FLOATING HEARTS */
+
+.heart-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -60px;
+    animation: floatHeart linear infinite;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(255,126,182,0.7));
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: translateY(-55vh) translateX(35px) rotate(20deg) scale(1);
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateY(-115vh) translateX(-30px) rotate(-20deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* GLOWING MUSIC BUTTON */
+
+.music-button {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 20;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,201,223,0.7);
+
+    background: rgba(40,15,60,0.75);
+    color: var(--blush);
+
+    font-size: 25px;
+    font-family: 'Fraunces', serif;
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 15px rgba(255,126,182,0.3),
+        inset 0 0 12px rgba(255,126,182,0.15);
+
+    transition: 0.3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 25px rgba(255,126,182,0.7);
+}
+
+.music-button.playing {
+    color: #fff0f7;
+    animation: musicGlow 2s infinite ease-in-out;
+}
+
+.music-button:active {
+    transform: scale(0.92);
+}
+
+@keyframes musicGlow {
+    0%, 100% {
+        box-shadow: 0 0 12px rgba(255,126,182,0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 28px rgba(255,126,182,0.9);
+    }
+}
+
+/* MAIN CONTENT */
+
+main {
+    position: relative;
+    z-index: 2;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 100px 25px 70px;
+}
+
+.date {
+    color: var(--blush);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.15;
+    font-weight: 500;
+
+    background: linear-gradient(
+        120deg,
+        #fff0f7,
+        var(--pink),
+        var(--lavender),
+        #fff0f7
+    );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: titleShine 6s linear infinite;
+}
+
+@keyframes titleShine {
+    to {
+        background-position: 250% center;
+    }
+}
+
+.hero p {
+    max-width: 650px;
+    margin-top: 28px;
+
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.scroll-text {
+    position: absolute;
+    bottom: 35px;
+
+    color: var(--blush);
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    50% {
+        opacity: 0.4;
+        transform: translateY(7px);
+    }
+}
+
+/* STORY SECTIONS */
+
+.story-section {
+    min-height: 75vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 100px 25px;
+    text-align: center;
+}
+
+.content {
+    max-width: 850px;
+    width: 100%;
+}
+
+.section-label {
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.story-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 500;
+    line-height: 1.25;
+
+    color: var(--blush);
+    margin-bottom: 32px;
+}
+
+.story-text {
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 2.1;
+    color: var(--muted);
+}
+
+/* HIGHLIGHTED WORDS */
+
+.highlight {
+    color: var(--pink);
+}
+
+/* MESSAGES */
+
+.message {
+    margin-top: 55px;
+}
+
+.message h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 29px;
+    color: var(--lavender);
+    margin-bottom: 18px;
+}
+
+.message p {
+    font-size: 17px;
+    line-height: 2;
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+/* DIVIDER */
+
+.divider {
+    width: 100px;
+    height: 2px;
+    margin: 40px auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--pink),
+        var(--lavender),
+        transparent
+    );
+
+    box-shadow: 0 0 15px var(--pink);
+}
+
+/* CLOSING */
+
+.closing {
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 100px 25px;
+}
+
+.closing h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 68px);
+
+    background: linear-gradient(120deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    margin-bottom: 30px;
+}
+
+.closing p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 2;
+}
+
+.closing-heart {
+    font-size: 32px;
+    margin: 35px 0;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* NEXT PAGE BUTTON */
+
+.next-button {
+    display: inline-block;
+    margin-top: 25px;
+
+    padding: 15px 32px;
+
+    border-radius: 50px;
+    border: 1px solid rgba(255,201,223,0.5);
+
+    background: linear-gradient(120deg, #d94f9c, #8555c7);
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    box-shadow: 0 0 20px rgba(255,126,182,0.3);
+
+    transition: 0.3s ease;
+}
+
+.next-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(255,126,182,0.7);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .hero {
+        padding: 100px 22px 80px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .story-section {
+        min-height: auto;
+        padding: 100px 24px;
+    }
+
+    .story-text {
+        font-size: 16px;
+        line-height: 2;
+    }
+
+    .message p {
+        font-size: 15px;
+    }
+
+    .music-button {
+        width: 43px;
+        height: 43px;
+        top: 15px;
+        right: 15px;
+    }
+
+    .closing {
+        min-height: 80vh;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="heart-container" id="heartContainer"></div>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-button" id="musicButton"
+        aria-label="Play music"
+        title="Play / Pause music"
+        aria-pressed="false">
+    ♬
+</button>
+
+<audio id="birthdayMusic" preload="auto" loop>
+    <source src="assets/music/i-wanna-be-yours.mp3" type="audio/mpeg">
+</audio>
+
+
+<main>
+
+    <!-- PAGE 3 HERO -->
+
+    <section class="hero">
+
+        <div class="date">
+            December 29 · A Beautiful Beginning
+        </div>
+
+        <h1>
+            The Day A<br>
+            Little Princess<br>
+            Was Born
+        </h1>
+
+        <p>
+            Some days become special because of what happens on them.
+            And some days become special because of who is born.
+            December 29 will always hold a beautiful story —
+            the story of Dhivya Dharshini.
+        </p>
+
+        <div class="scroll-text">
+            SCROLL TO READ HER STORY ↓
+        </div>
+
+    </section>
+
+
+    <!-- THE GIRL NAMED DHIVYA -->
+
+    <section class="story-section">
+
+        <div class="content reveal">
+
+            <div class="section-label">
+                A BEAUTIFUL SOUL
+            </div>
+
+            <h2>
+                The Girl Named Dhivya
+            </h2>
+
+            <p class="story-text">
+                If the sky asked me to name its most beautiful star,
+                I would whisper your name. If the moon asked me what
+                beauty truly means, I would tell it to look at you.
+                Even the universe, with all its endless wonders,
+                could never hold my attention the way your eyes do.
+                I could spend a thousand lifetimes searching for the
+                most beautiful thing in existence, only to realise
+                that my favourite view has always been you, Dhivya.
+                You don't need the stars to shine, because somehow,
+                you make the whole sky feel brighter. ❤️
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- THINGS LEFT UNSPOKEN -->
+
+    <section class="story-section">
+
+        <div class="content reveal">
+
+            <div class="section-label">
+                FROM THE HEART
+            </div>
+
+            <h2>
+                Things Left Unspoken
+            </h2>
+
+            <div class="message">
+
+                <h3>
+                    A Promise ❤️
+                </h3>
+
+                <p>
+                    Even if the whole world forgets you,
+                    I'll never stop wishing you happiness.
+                    My care for you has no conditions.
+                </p>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="message">
+
+                <h3>
+                    A Silent Feeling 💗
+                </h3>
+
+                <p>
+                    I know you may never be mine,
+                    but caring for you has become my
+                    favourite little habit.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING WISH -->
+
+    <section class="closing">
+
+        <div class="content reveal">
+
+            <div class="section-label">
+                ONE LAST WISH
+            </div>
+
+            <h2>
+                Keep Shining, Dhivya
+            </h2>
+
+            <p>
+                 May life always be gentle with you,
+                may your dreams find their way to reality,
+                and may your smile never run out of reasons.
+            </p>
+
+            <div class="closing-heart">
+                ❤️
+            </div>
+
+            <a href="page4.html" class="next-button">
+                A Little More Awaits You →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+/* ===================================
+   TWINKLING STAR BACKGROUND
+=================================== */
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth * devicePixelRatio;
+    canvas.height = window.innerHeight * devicePixelRatio;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(
+        devicePixelRatio, 0, 0,
+        devicePixelRatio, 0, 0
+    );
+
+    createStars();
+}
+
+function createStars() {
+
+    stars = [];
+
+    const totalStars = Math.min(
+        280,
+        Math.floor(
+            window.innerWidth * window.innerHeight / 1800
+        )
+    );
+
+    for (let i = 0; i < totalStars; i++) {
+
+        stars.push({
+
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+
+            radius: Math.random() * 1.8 + 0.3,
+
+            alpha: Math.random(),
+            speed: Math.random() * 0.025 + 0.005,
+
+            direction: Math.random() > 0.5 ? 1 : -1,
+
+            glow: Math.random() > 0.8
+
+        });
+
+    }
+
+}
+
+function animateStars() {
+
+    ctx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    stars.forEach(star => {
+
+        star.alpha += star.speed * star.direction;
+
+        if (star.alpha >= 1) {
+            star.direction = -1;
+        }
+
+        if (star.alpha <= 0.15) {
+            star.direction = 1;
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(255, 230, 250, ${star.alpha})`;
+
+        if (star.glow) {
+
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = "#ff7eb6";
+
+        } else {
+
+            ctx.shadowBlur = 4;
+            ctx.shadowColor = "#c9b6ff";
+
+        }
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+    });
+
+    requestAnimationFrame(animateStars);
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+animateStars();
+
+
+/* ===================================
+   MANY FLOATING HEARTS
+=================================== */
+
+const heartContainer =
+    document.getElementById("heartContainer");
+
+const heartSymbols = [
+    "💗", "💖", "💕", "💓",
+    "💞", "❤️", "🩷", "♡"
+];
+
+function createHeart() {
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+
+    heart.textContent =
+        heartSymbols[
+            Math.floor(Math.random() * heartSymbols.length)
+        ];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (Math.random() * 18 + 12) + "px";
+
+    heart.style.animationDuration =
+        (Math.random() * 9 + 9) + "s";
+
+    heart.style.animationDelay =
+        Math.random() * 2 + "s";
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 22000);
+
+}
+
+/* Create an initial group */
+
+for (let i = 0; i < 24; i++) {
+
+    setTimeout(createHeart, i * 350);
+
+}
+
+/* Keep creating hearts */
+
+setInterval(createHeart, 550);
+
+
+/* ===================================
+   SCROLL REVEAL ANIMATION
+=================================== */
+
+const observer = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.15
+    }
+
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* ===================================
+   PAGE 3 MUSIC PLAYER
+   I WANNA BE YOURS - SLOWED
+=================================== */
+
+const music = document.getElementById("birthdayMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+const targetVolume = 0.35;
+
+let fadeTimer = null;
+let fadeToken = 0;
+
+
+/* Initial music settings */
+
+music.volume = 0;
+
+
+/* Update music button according to actual playback */
+
+function updateMusicButton() {
+
+    if (!music.paused) {
+
+        musicButton.classList.add("playing");
+
+        musicButton.textContent = "♪";
+
+        musicButton.setAttribute(
+            "aria-label",
+            "Pause music"
+        );
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            "true"
+        );
+
+        musicButton.title = "Pause music";
+
+    } else {
+
+        musicButton.classList.remove("playing");
+
+        musicButton.textContent = "♬";
+
+        musicButton.setAttribute(
+            "aria-label",
+            "Play music"
+        );
+
+        musicButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        musicButton.title = "Play music";
+
+    }
+
+}
+
+
+/* Smooth volume transition */
+
+function fadeVolume(from, to, duration, callback) {
+
+    clearInterval(fadeTimer);
+
+    const token = ++fadeToken;
+
+    const steps = 30;
+
+    const interval = duration / steps;
+
+    let step = 0;
+
+    music.volume = from;
+
+    fadeTimer = setInterval(() => {
+
+        if (token !== fadeToken) {
+            return;
+        }
+
+        step++;
+
+        const progress = step / steps;
+
+        music.volume = Math.max(
+            0,
+            Math.min(1, from + (to - from) * progress)
+        );
+
+        if (step >= steps) {
+
+            clearInterval(fadeTimer);
+
+            music.volume = to;
+
+            if (callback) {
+                callback();
+            }
+
+        }
+
+    }, interval);
+
+}
+
+
+/* Start music */
+
+async function playMusic() {
+
+    clearInterval(fadeTimer);
+
+    ++fadeToken;
+
+    try {
+
+        if (music.ended) {
+            music.currentTime = 0;
+        }
+
+        music.volume = 0;
+
+        await music.play();
+
+        if (!music.paused) {
+
+            updateMusicButton();
+
+            fadeVolume(
+                0,
+                targetVolume,
+                1500
+            );
+
+        }
+
+    } catch (error) {
+
+        updateMusicButton();
+
+        console.log(
+            "Music playback failed:",
+            error
+        );
+
+    }
+
+}
+
+
+/* Pause music smoothly */
+
+function pauseMusic() {
+
+    if (music.paused) {
+        return;
+    }
+
+    const currentVolume = music.volume;
+
+    fadeVolume(
+        currentVolume,
+        0,
+        500,
+        () => {
+
+            music.pause();
+
+        }
+    );
+
+}
+
+
+/* Music button click */
+
+musicButton.addEventListener("click", async () => {
+
+    if (music.paused) {
+
+        await playMusic();
+
+    } else {
+
+        pauseMusic();
+
+    }
+
+});
+
+
+/* Listen for actual playback events */
+
+music.addEventListener("playing", () => {
+
+    updateMusicButton();
+
+});
+
+music.addEventListener("pause", () => {
+
+    updateMusicButton();
+
+});
+
+
+/* Handle music loading errors */
+
+music.addEventListener("error", () => {
+
+    updateMusicButton();
+
+    console.error(
+        "Music file could not be loaded. Check: assets/music/i-wanna-be-yours.mp3"
+    );
+
+});
+
+
+/* Attempt autoplay when page opens */
+
+window.addEventListener("load", () => {
+
+    playMusic();
+
+});
+
+
+/* Retry autoplay after the first user interaction */
+
+function retryMusicOnInteraction(event) {
+
+    if (event.target.closest("#musicButton")) {
+        return;
+    }
+
+    if (music.paused) {
+        playMusic();
+    }
+
+    document.removeEventListener(
+        "pointerdown",
+        retryMusicOnInteraction
+    );
+
+}
+
+document.addEventListener(
+    "pointerdown",
+    retryMusicOnInteraction
+);
+
+</script>
+
+</body>
+</html>

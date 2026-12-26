@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dhivya 💗</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --midnight: #0d0618;
+            --plum: #1c0b33;
+            --orchid: #3a1458;
+            --rose: #ff7eb6;
+            --blush: #ffc9df;
+            --lavender: #c9b6ff;
+            --text: #f7eefb;
+            --muted: #cdbbe0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(86, 30, 105, 0.35), transparent 55%),
+                radial-gradient(circle at 15% 15%, rgba(255, 126, 182, 0.12), transparent 30%),
+                radial-gradient(circle at 85% 80%, rgba(201, 182, 255, 0.13), transparent 35%),
+                var(--midnight);
+
+            color: var(--text);
+            font-family: 'Figtree', sans-serif;
+        }
+
+        /* Background glow */
+
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 0;
+            animation: glowMove 12s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+            background: var(--rose);
+            top: -120px;
+            left: -100px;
+        }
+
+        .glow-two {
+            background: var(--lavender);
+            bottom: -130px;
+            right: -100px;
+            animation-delay: 3s;
+        }
+
+        @keyframes glowMove {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(70px, 50px);
+            }
+        }
+
+        /* Star background */
+
+        #starCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Floating hearts */
+
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            animation: floatHeart linear forwards;
+            filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.7));
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            80% {
+                opacity: 0.65;
+            }
+
+            100% {
+                transform: translateY(-115vh) rotate(35deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Main page */
+
+        .page {
+            position: relative;
+            z-index: 3;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 75px 22px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 950px;
+            text-align: center;
+            animation: appear 1.5s ease both;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative top line */
+
+        .date {
+            color: var(--lavender);
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeIn 2s ease both;
+        }
+
+        /* Birthday heading */
+
+        .birthday-heading {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .birthday-heading .first-line {
+            display: block;
+            font-size: clamp(42px, 8vw, 82px);
+            color: var(--text);
+            text-shadow:
+                0 0 15px rgba(255, 126, 182, 0.25),
+                0 0 45px rgba(255, 126, 182, 0.15);
+        }
+
+        .birthday-heading .name {
+            display: block;
+            font-size: clamp(43px, 8vw, 88px);
+            background: linear-gradient(
+                110deg,
+                #ffc9df,
+                #ff7eb6,
+                #c9b6ff,
+                #ffc9df
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 126, 182, 0.25));
+        }
+
+        @keyframes gradientMove {
+            to {
+                background-position: 250% center;
+            }
+        }
+
+        .small-heart {
+            display: inline-block;
+            color: var(--rose);
+            font-size: 25px;
+            margin-top: 17px;
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        /* Birthday message */
+
+        .message {
+            max-width: 790px;
+            margin: 35px auto 0;
+            padding: 0 12px;
+            color: var(--muted);
+            font-size: clamp(16px, 2vw, 19px);
+            line-height: 2;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+            animation: messageAppear 2s ease both;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Continue button */
+
+        .button-area {
+            margin-top: 48px;
+            animation: fadeIn 2.5s ease both;
+            animation-delay: 1s;
+        }
+
+        .continue-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Figtree', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 17px 34px;
+            border-radius: 50px;
+
+            background: linear-gradient(
+                110deg,
+                #ff7eb6,
+                #c084fc,
+                #ff7eb6
+            );
+
+            background-size: 200% auto;
+            box-shadow:
+                0 0 20px rgba(255, 126, 182, 0.3),
+                0 0 45px rgba(192, 132, 252, 0.15);
+
+            transition: 0.35s ease;
+            animation: buttonGradient 5s linear infinite;
+        }
+
+        @keyframes buttonGradient {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .continue-button:hover {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow:
+                0 0 25px rgba(255, 126, 182, 0.55),
+                0 0 65px rgba(192, 132, 252, 0.3);
+        }
+
+        .arrow {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .continue-button:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ============================= */
+        /* MUSIC PLAYER DESIGN */
+        /* ============================= */
+
+        .music-player {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 1000;
+        }
+
+        .music-button {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 50%;
+            border: 1px solid rgba(255, 201, 223, 0.5);
+
+            background: linear-gradient(
+                135deg,
+                rgba(255, 126, 182, 0.22),
+                rgba(201, 182, 255, 0.22)
+            );
+
+            backdrop-filter: blur(15px);
+
+            color: var(--blush);
+            font-family: 'Fraunces', serif;
+            font-size: 31px;
+            font-weight: 600;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px rgba(255, 126, 182, 0.25),
+                0 0 35px rgba(201, 182, 255, 0.15);
+
+            transition: all 0.35s ease;
+        }
+
+        .music-button:hover {
+            transform: scale(1.1);
+
+            background: linear-gradient(
+                135deg,
+                rgba(255, 126, 182, 0.4),
+                rgba(201, 182, 255, 0.4)
+            );
+
+            box-shadow:
+                0 0 25px rgba(255, 126, 182, 0.55),
+                0 0 45px rgba(201, 182, 255, 0.3);
+        }
+
+        .music-button.playing {
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow:
+                    0 0 15px rgba(255, 126, 182, 0.3),
+                    0 0 30px rgba(201, 182, 255, 0.15);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 25px rgba(255, 126, 182, 0.65),
+                    0 0 45px rgba(201, 182, 255, 0.4);
+            }
+        }
+
+        .music-label {
+            position: absolute;
+            top: 70px;
+            right: 0;
+
+            white-space: nowrap;
+
+            padding: 8px 14px;
+            border-radius: 20px;
+
+            background: rgba(28, 11, 51, 0.9);
+            border: 1px solid rgba(255, 201, 223, 0.25);
+
+            color: var(--blush);
+            font-size: 11px;
+            letter-spacing: 0.7px;
+
+            opacity: 0;
+            transform: translateY(-5px);
+            pointer-events: none;
+
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover .music-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 600px) {
+            .page {
+                padding: 65px 19px;
+            }
+
+            .date {
+                font-size: 11px;
+                letter-spacing: 3px;
+                margin-bottom: 25px;
+            }
+
+            .birthday-heading .first-line {
+                font-size: clamp(39px, 10vw, 58px);
+            }
+
+            .birthday-heading .name {
+                font-size: clamp(38px, 10vw, 57px);
+                line-height: 1.2;
+            }
+
+            .message {
+                margin-top: 27px;
+                font-size: 16px;
+                line-height: 1.85;
+                padding: 0 3px;
+            }
+
+            .button-area {
+                margin-top: 38px;
+            }
+
+            .continue-button {
+                padding: 15px 27px;
+                font-size: 15px;
+            }
+
+            .music-player {
+                top: 15px;
+                right: 15px;
+            }
+
+            .music-button {
+                width: 49px;
+                height: 49px;
+                font-size: 27px;
+            }
+
+            .music-label {
+                top: 58px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <canvas id="starCanvas"></canvas>
+
+    <!-- MUSIC PLAYER -->
+
+    <div class="music-player">
+
+        <button
+            class="music-button"
+            id="musicButton"
+            aria-label="Play music"
+            aria-pressed="false"
+            title="Play Music"
+        >
+            ♬
+        </button>
+
+        <div class="music-label" id="musicLabel">
+            Play Music ♬
+        </div>
+
+    </div>
+
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="assets/music/saiyaara.mp3" type="audio/mpeg">
+    </audio>
+
+    <main class="page">
+        <section class="content">
+
+            <p class="date">December 29 · A Special Day ✨</p>
+
+            <h1 class="birthday-heading">
+                <span class="first-line">Happy Birthday,</span>
+                <span class="name">Dhivya Dharshini!</span>
+            </h1>
+
+            <p class="message">
+                They say the world is filled with millions of beautiful things,
+                but somehow, my eyes always find their way back to you. 💗
+                There's something about you that makes ordinary moments feel
+                extraordinary. Your smile, your presence, and the little things
+                that make you who you are have a way of making my world a little
+                more beautiful. If I could wish for one thing today, it would be
+                that life gives you as much happiness as you unknowingly bring
+                to the hearts of those around you. You deserve all the love,
+                magic, and beautiful moments in this world. And if this little
+                website brings even the tiniest smile to your face, then
+                creating it was worth every second. ❤️
+            </p>
+
+            <div class="button-area">
+                <a href="page2.html" class="continue-button">
+                    A Little More for You
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        /* Sparkling stars */
+
+        const canvas = document.getElementById("starCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+
+            canvas.style.width = window.innerWidth + "px";
+            canvas.style.height = window.innerHeight + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            createStars();
+        }
+
+        function createStars() {
+            stars = [];
+
+            const count = Math.min(
+                220,
+                Math.floor((window.innerWidth * window.innerHeight) / 4000)
+            );
+
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    radius: Math.random() * 1.8 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.025 + 0.005,
+                    direction: Math.random() > 0.5 ? 1 : -1,
+                    sparkle: Math.random() > 0.88
+                });
+            }
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            stars.forEach(star => {
+                star.alpha += star.speed * star.direction;
+
+                if (star.alpha >= 1 || star.alpha <= 0.15) {
+                    star.direction *= -1;
+                }
+
+                ctx.beginPath();
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(255, 230, 250, ${star.alpha})`;
+
+                ctx.shadowBlur = star.sparkle ? 12 : 4;
+                ctx.shadowColor = "#ffb6dc";
+                ctx.fill();
+
+                if (star.sparkle) {
+                    ctx.strokeStyle =
+                        `rgba(255, 210, 240, ${star.alpha * 0.7})`;
+
+                    ctx.lineWidth = 0.7;
+
+                    ctx.beginPath();
+                    ctx.moveTo(star.x - 4, star.y);
+                    ctx.lineTo(star.x + 4, star.y);
+                    ctx.moveTo(star.x, star.y - 4);
+                    ctx.lineTo(star.x, star.y + 4);
+                    ctx.stroke();
+                }
+            });
+
+            ctx.shadowBlur = 0;
+
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+        resizeCanvas();
+        drawStars();
+
+
+        /* Floating hearts */
+
+        const heartSymbols = ["♥", "♡", "💗", "💕", "❤", "💖"];
+
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.textContent =
+                heartSymbols[
+                    Math.floor(Math.random() * heartSymbols.length)
+                ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            const size = Math.random() * 19 + 12;
+
+            heart.style.fontSize = size + "px";
+
+            const duration = Math.random() * 8 + 9;
+
+            heart.style.animationDuration = duration + "s";
+
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        /* Create multiple hearts continuously */
+
+        setInterval(createHeart, 350);
+
+        /* Initial burst */
+
+        for (let i = 0; i < 18; i++) {
+            setTimeout(createHeart, i * 180);
+        }
+
+
+        /* ============================= */
+        /* MUSIC PLAYER FUNCTIONALITY */
+        /* ============================= */
+
+        const music = document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicButton");
+        const musicLabel = document.getElementById("musicLabel");
+
+        let isPlaying = false;
+        let fadeInterval = null;
+
+        const targetVolume = 0.35;
+
+        music.volume = 0;
+
+
+        /* Update music button */
+
+        function updateMusicUI(playing) {
+
+            isPlaying = playing;
+
+            if (playing) {
+
+                musicButton.innerHTML = "♪";
+
+                musicButton.classList.add("playing");
+
+                musicButton.setAttribute("aria-label", "Pause music");
+                musicButton.setAttribute("aria-pressed", "true");
+
+                musicButton.title = "Pause Music";
+
+                musicLabel.textContent = "Now Playing ♪";
+
+            } else {
+
+                musicButton.innerHTML = "♬";
+
+                musicButton.classList.remove("playing");
+
+                musicButton.setAttribute("aria-label", "Play music");
+                musicButton.setAttribute("aria-pressed", "false");
+
+                musicButton.title = "Play Music";
+
+                musicLabel.textContent = "Play Music ♬";
+
+            }
+        }
+
+
+        /* Smooth volume transition */
+
+        function fadeVolume(start, end, duration, callback) {
+
+            clearInterval(fadeInterval);
+
+            const steps = 30;
+            const intervalTime = duration / steps;
+
+            let currentStep = 0;
+
+            music.volume = start;
+
+            fadeInterval = setInterval(() => {
+
+                currentStep++;
+
+                const progress = currentStep / steps;
+
+                music.volume = Math.max(
+                    0,
+                    Math.min(1, start + (end - start) * progress)
+                );
+
+                if (currentStep >= steps) {
+
+                    clearInterval(fadeInterval);
+
+                    music.volume = end;
+
+                    if (callback) {
+                        callback();
+                    }
+
+                }
+
+            }, intervalTime);
+        }
+
+
+        /* Play music */
+
+        async function playMusic() {
+
+            if (isPlaying) return;
+
+            clearInterval(fadeInterval);
+
+            music.volume = 0;
+
+            try {
+
+                await music.play();
+
+                updateMusicUI(true);
+
+                fadeVolume(0, targetVolume, 1500);
+
+            } catch (error) {
+
+                updateMusicUI(false);
+
+                musicLabel.textContent = "Tap to Play ♬";
+
+            }
+        }
+
+
+        /* Pause music */
+
+        function pauseMusic() {
+
+            if (!isPlaying) return;
+
+            clearInterval(fadeInterval);
+
+            const currentVolume = music.volume;
+
+            fadeVolume(currentVolume, 0, 500, () => {
+
+                music.pause();
+
+                updateMusicUI(false);
+
+            });
+        }
+
+
+        /* Music button click */
+
+        musicButton.addEventListener("click", () => {
+
+            if (isPlaying) {
+
+                pauseMusic();
+
+            } else {
+
+                playMusic();
+
+            }
+
+        });
+
+
+        /* Retry autoplay after first interaction elsewhere on page */
+
+        function retryAutoplay(event) {
+
+            if (event.target.closest("#musicButton")) {
+                return;
+            }
+
+            if (!isPlaying && music.paused) {
+                playMusic();
+            }
+
+            document.removeEventListener("pointerdown", retryAutoplay);
+            document.removeEventListener("keydown", retryAutoplay);
+        }
+
+        document.addEventListener("pointerdown", retryAutoplay);
+        document.addEventListener("keydown", retryAutoplay);
+
+
+        /* Keep button state synchronized */
+
+        music.addEventListener("pause", () => {
+
+            if (isPlaying) {
+                updateMusicUI(false);
+            }
+
+        });
+
+        music.addEventListener("error", () => {
+
+            updateMusicUI(false);
+
+            musicLabel.textContent = "Music unavailable";
+
+        });
+
+
+        /* Attempt autoplay when page opens */
+
+        window.addEventListener("load", () => {
+
+            playMusic();
+
+        });
+
+    </script>
+
+</body>
+</html>
